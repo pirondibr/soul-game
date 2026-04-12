@@ -1346,6 +1346,158 @@ a.personality-card-link:hover .p-read-more {
 }
 
 /* ========================================
+   Quiz CTA Components
+   ======================================== */
+
+.quiz-cta-banner {
+    margin-top: 48px;
+    padding: 40px 36px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.06));
+    border: 1px solid rgba(139, 92, 246, 0.18);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.quiz-cta-banner::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.quiz-cta-banner .quiz-cta-icon {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+.quiz-cta-banner h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 10px;
+}
+
+.quiz-cta-banner p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0 0 24px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.quiz-cta-banner .btn {
+    display: inline-flex;
+}
+
+/* Sidebar quiz card */
+.quiz-sidebar-card {
+    margin-top: 20px;
+    padding: 20px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.06), rgba(236, 72, 153, 0.04));
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    text-align: center;
+}
+
+.quiz-sidebar-card .sidebar-quiz-icon {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.quiz-sidebar-card .sidebar-quiz-title {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 6px;
+}
+
+.quiz-sidebar-card .sidebar-quiz-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin: 0 0 14px;
+}
+
+.quiz-sidebar-card .btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.82rem;
+    padding: 8px 16px;
+}
+
+/* Mid-article quiz banner */
+.quiz-mid-banner {
+    margin: 32px 0;
+    padding: 24px 28px;
+    border-radius: 14px;
+    background: rgba(139, 92, 246, 0.04);
+    border: 1px solid rgba(139, 92, 246, 0.12);
+    border-left: 4px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.quiz-mid-banner .mid-quiz-content {
+    flex: 1;
+    min-width: 200px;
+}
+
+.quiz-mid-banner .mid-quiz-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 4px;
+}
+
+.quiz-mid-banner .mid-quiz-text {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.quiz-mid-banner .btn {
+    white-space: nowrap;
+    font-size: 0.82rem;
+    padding: 10px 22px;
+}
+
+@media (max-width: 600px) {
+    .quiz-cta-banner {
+        padding: 28px 20px;
+    }
+
+    .quiz-cta-banner h3 {
+        font-size: 1.2rem;
+    }
+
+    .quiz-mid-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .quiz-mid-banner .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ========================================
    Scrollbar
    ======================================== */
 
