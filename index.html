@@ -3,40 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogo da Alma — Autoconhecimento e Transformação Pessoal</title>
-    <meta name="description" content="Descubra seu sistema operacional interno. O Jogo da Alma é uma metodologia de autoconhecimento baseada em 7 chakras que te ajuda a entender seus padrões, personalidade e como transformar sua vida.">
+    <title>Jogo da Alma — Metodologia de Autoconhecimento</title>
+    <meta name="description" content="A vida funciona como um jogo com 7 frequências. Descubra como preencher cada uma e atualizar seu sistema operacional interno com o Jogo da Alma.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="v2-extras.css">
 </head>
 <body>
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#" class="nav-logo">
-                <span class="logo-icon">&#10022;</span>
-                <span>Jogo da Alma</span>
-            </a>
+            <a href="#" class="nav-logo"><span class="logo-icon">&#10022;</span><span>Jogo da Alma</span></a>
             <div class="nav-links" id="navLinks">
-                <a href="#problema">O Problema</a>
-                <a href="#metodo">O Método</a>
-                <a href="#modulos">Módulos</a>
+                <a href="#estrutura">O Jogo</a>
+                <a href="#frequencias">7 Frequências</a>
                 <a href="#chakras">7 Chakras</a>
                 <a href="#personalidades">7 Personalidades</a>
-                <a href="#como-funciona">Como Funciona</a>
+                <a href="#evolucao">Evolução</a>
                 <a href="questionario.html">Quiz Chakras</a>
                 <a href="questionario-personalidade.html">Quiz Personalidade</a>
             </div>
             <a href="#cta" class="nav-cta">Comece Agora</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero">
         <div class="hero-bg">
             <div class="hero-orb hero-orb-1"></div>
@@ -47,320 +42,153 @@
             <div class="hero-content">
                 <div class="hero-badge animate-in">Metodologia de Autoconhecimento</div>
                 <h1 class="hero-title animate-in">
-                    Você não está quebrado.<br>
-                    <span class="hero-highlight">Seu sistema está desatualizado.</span>
+                    Jogo da Alma
                 </h1>
                 <p class="hero-subtitle animate-in">
-                    O Jogo da Alma é uma metodologia que mapeia seu sistema operacional interno
-                    — os padrões inconscientes que governam seus pensamentos, emoções e ações —
-                    e te ensina a atualizá-lo.
+                    A vida funciona como um jogo. Não um jogo trivial, mas um sistema de experiências
+                    com regras, desafios, aprendizado e evolução. Descubra como jogá-lo.
                 </p>
                 <div class="hero-actions animate-in">
-                    <a href="#modulos" class="btn btn-primary">Conhecer os Módulos</a>
-                    <a href="#problema" class="btn btn-ghost">Entender o Problema</a>
+                    <a href="#estrutura" class="btn btn-primary">Entenda o Jogo</a>
+                    <a href="questionario.html" class="btn btn-ghost">Diagnóstico Chakras</a>
                 </div>
                 <div class="hero-stats animate-in">
-                    <div class="stat">
-                        <span class="stat-number">7</span>
-                        <span class="stat-label">Chakras Mapeados</span>
-                    </div>
+                    <div class="stat"><span class="stat-number">7</span><span class="stat-label">Frequências</span></div>
                     <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-number">2</span>
-                        <span class="stat-label">Módulos Complementares</span>
-                    </div>
+                    <div class="stat"><span class="stat-number">7</span><span class="stat-label">Personalidades</span></div>
                     <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-number">4</span>
-                        <span class="stat-label">Camadas de Transformação</span>
+                    <div class="stat"><span class="stat-number">2</span><span class="stat-label">Questionários</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A Estrutura do Jogo da Alma -->
+    <section class="section section-dark" id="estrutura">
+        <div class="container">
+            <div class="section-header animate-in">
+                <span class="section-tag">Introdução</span>
+                <h2 class="section-title">A Estrutura do Jogo da Alma</h2>
+            </div>
+
+            <div class="intro-grid">
+                <div class="intro-text animate-in">
+                    <p class="lead">A vida muitas vezes pode parecer algo cruel, sem sentido, caótico, injusto — mas não é nada disso. Existe uma explicação por trás que vai fazer as coisas terem sentido.</p>
+                    <p>Todo jogo possui três elementos fundamentais: <strong>um objetivo</strong>, <strong>um sistema de pontuação</strong> e <strong>um conjunto de mecânicas</strong> que definem como jogar.</p>
+                    <p>No futebol o objetivo é simples: marcar mais gols que o adversário. Na vida, porém, o sistema é mais complexo. O Jogo da Alma não possui apenas uma forma de pontuar. Ele possui <em>sete</em>.</p>
+                </div>
+                <div class="intro-card animate-in">
+                    <div class="intro-card-icon">7</div>
+                    <h3>Frequências</h3>
+                    <p>Sete pontuações que correspondem a sete frequências fundamentais da experiência humana — os centros de energia observados há milhares de anos.</p>
+                    <div class="intro-card-emotions">
+                        <div class="emotion-group positive">
+                            <span class="emotion-label">Quando pontua:</span>
+                            <span>Alegria</span><span>Paz</span><span>Satisfação</span><span>Prazer</span><span>Sentido</span>
+                        </div>
+                        <div class="emotion-group negative">
+                            <span class="emotion-label">Quando não pontua:</span>
+                            <span>Medo</span><span>Vazio</span><span>Dor</span><span>Frustração</span><span>Sofrimento</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Problem Section -->
-    <section class="section section-dark" id="problema">
+    <!-- As 7 Frequências -->
+    <section class="section" id="frequencias">
         <div class="container">
             <div class="section-header animate-in">
-                <span class="section-tag">A Raiz</span>
-                <h2 class="section-title">O maior problema do ser humano</h2>
-                <p class="section-subtitle">
-                    Não é o que você sente, pensa ou faz de "errado."
-                </p>
+                <span class="section-tag">Os 7 Centros</span>
+                <h2 class="section-title">As 7 Frequências da Experiência Humana</h2>
+                <p class="section-subtitle">Cada chakra representa um tipo de experiência fundamental da vida. Seu nível de felicidade é proporcional à sua capacidade de pontuar nas sete frequências.</p>
             </div>
 
-            <div class="problem-grid">
-                <div class="problem-card problem-card-main animate-in">
-                    <div class="problem-icon">&#9881;</div>
-                    <h3>Sistema Operacional Desatualizado</h3>
-                    <p>
-                        Você roda um <strong>sistema operacional inconsciente</strong> que escolhe estratégias
-                        — pensamentos, emoções, ações — que já foram brilhantes no passado,
-                        mas que <strong>não servem mais</strong> para o contexto atual.
-                    </p>
+            <div class="frequencias-grid">
+                <div class="freq-card animate-in" style="--accent-color: #EF4444">
+                    <div class="freq-number">1</div>
+                    <div class="freq-icon">&#9670;</div>
+                    <h3>Básico</h3>
+                    <div class="freq-theme">Segurança</div>
+                    <p class="freq-desc">Sobrevivência, estabilidade, base material</p>
+                    <div class="freq-max"><span class="freq-max-label">Estado máximo:</span>Tem casa, comida, dinheiro, saúde e se sente seguro a nível físico e emocional.</div>
                 </div>
-
-                <div class="problem-card animate-in">
-                    <div class="problem-number">01</div>
-                    <h4>Não é defeito</h4>
-                    <p>Todo comportamento negativo é uma estratégia inteligente. Não é fraqueza. É um programa que funcionou — mas expirou.</p>
+                <div class="freq-card animate-in" style="--accent-color: #F97316">
+                    <div class="freq-number">2</div>
+                    <div class="freq-icon">&#9670;</div>
+                    <h3>Sacral</h3>
+                    <div class="freq-theme">Prazer</div>
+                    <p class="freq-desc">Emoções, criatividade, desejo</p>
+                    <div class="freq-max"><span class="freq-max-label">Estado máximo:</span>Tem hobbies, amigos, relações, variedade e tempo para diversão.</div>
                 </div>
-
-                <div class="problem-card animate-in">
-                    <div class="problem-number">02</div>
-                    <h4>Não é só interno</h4>
-                    <p>Nem todo resultado negativo vem só de dentro. O problema pode ser interno, externo, ou os dois. O Jogo da Alma mapeia ambos.</p>
+                <div class="freq-card animate-in" style="--accent-color: #EAB308">
+                    <div class="freq-number">3</div>
+                    <div class="freq-icon">&#9670;</div>
+                    <h3>Plexo Solar</h3>
+                    <div class="freq-theme">Poder</div>
+                    <p class="freq-desc">Autonomia, conquista, identidade</p>
+                    <div class="freq-max"><span class="freq-max-label">Estado máximo:</span>É importante em alguma área de sua vida e está vencendo seus desafios.</div>
                 </div>
-
-                <div class="problem-card animate-in">
-                    <div class="problem-number">03</div>
-                    <h4>Não cria dependência</h4>
-                    <p>O objetivo não é dar respostas para sempre. É te ensinar a entender como seu sistema funciona para que você se atualize sozinho.</p>
+                <div class="freq-card animate-in" style="--accent-color: #22C55E">
+                    <div class="freq-number">4</div>
+                    <div class="freq-icon">&#9670;</div>
+                    <h3>Cardíaco</h3>
+                    <div class="freq-theme">Conexão</div>
+                    <p class="freq-desc">Amor, empatia, vínculos</p>
+                    <div class="freq-max"><span class="freq-max-label">Estado máximo:</span>Faz parte de um grupo de pessoas compatível que o ama por quem ele é, além de benefícios.</div>
+                </div>
+                <div class="freq-card animate-in" style="--accent-color: #3B82F6">
+                    <div class="freq-number">5</div>
+                    <div class="freq-icon">&#9670;</div>
+                    <h3>Laríngeo</h3>
+                    <div class="freq-theme">Expressão</div>
+                    <p class="freq-desc">Comunicação, verdade, criação</p>
+                    <div class="freq-max"><span class="freq-max-label">Estado máximo:</span>Consegue influenciar, ser ouvido e falar sua verdade.</div>
+                </div>
+                <div class="freq-card animate-in" style="--accent-color: #8B5CF6">
+                    <div class="freq-number">6</div>
+                    <div class="freq-icon">&#9670;</div>
+                    <h3>Frontal</h3>
+                    <div class="freq-theme">Saber</div>
+                    <p class="freq-desc">Visão, conhecimento, entendimento</p>
+                    <div class="freq-max"><span class="freq-max-label">Estado máximo:</span>Sabe a solução para seus problemas atuais e está progredindo na vida.</div>
+                </div>
+                <div class="freq-card animate-in" style="--accent-color: #A855F7">
+                    <div class="freq-number">7</div>
+                    <div class="freq-icon">&#9670;</div>
+                    <h3>Coronário</h3>
+                    <div class="freq-theme">Sentido</div>
+                    <p class="freq-desc">Propósito, espiritualidade, transcendência</p>
+                    <div class="freq-max"><span class="freq-max-label">Estado máximo:</span>Acredita em algo maior, se sente especial e conectado com o espiritual.</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Method Section -->
-    <section class="section" id="metodo">
+    <!-- 7 Chakras — Detalhado (da home atual) -->
+    <section class="section section-dark" id="chakras">
         <div class="container">
             <div class="section-header animate-in">
-                <span class="section-tag">O Método</span>
-                <h2 class="section-title">As 4 camadas da transformação</h2>
-                <p class="section-subtitle">
-                    Cada camada representa um estágio. Você pode estar travado em qualquer uma delas.
-                </p>
-            </div>
-
-            <div class="layers-grid">
-                <div class="layer-card animate-in" data-layer="1">
-                    <div class="layer-number">Camada 1</div>
-                    <h3 class="layer-name">Não Saber</h3>
-                    <p class="layer-quote">"É assim que eu sou"</p>
-                    <p class="layer-desc">Não percebe o padrão interno. Vive no piloto automático sem enxergar o que está por trás.</p>
-                    <div class="layer-solution">
-                        <span class="layer-arrow">&#8594;</span>
-                        <span>Módulo 1 — O Espelho</span>
-                    </div>
-                </div>
-
-                <div class="layer-card animate-in" data-layer="2">
-                    <div class="layer-number">Camada 2</div>
-                    <h3 class="layer-name">Não Entender</h3>
-                    <p class="layer-quote">"Eu sei que faço, mas não sei por quê"</p>
-                    <p class="layer-desc">Percebe o padrão mas não entende a origem. Sabe o que faz de errado mas não sabe como parar.</p>
-                    <div class="layer-solution">
-                        <span class="layer-arrow">&#8594;</span>
-                        <span>Módulo 2 — A Fórmula</span>
-                    </div>
-                </div>
-
-                <div class="layer-card animate-in" data-layer="3">
-                    <div class="layer-number">Camada 3</div>
-                    <h3 class="layer-name">Não Conseguir</h3>
-                    <p class="layer-quote">"Eu entendo, mas não consigo parar"</p>
-                    <p class="layer-desc">Entende mas não consegue mudar. A mente antiga vence a mente nova no momento da ação.</p>
-                    <div class="layer-solution">
-                        <span class="layer-arrow">&#8594;</span>
-                        <span>Módulo 3 — O Protocolo</span>
-                    </div>
-                </div>
-
-                <div class="layer-card animate-in" data-layer="4">
-                    <div class="layer-number">Camada 4</div>
-                    <h3 class="layer-name">Não Agir no Mundo</h3>
-                    <p class="layer-quote">"Já me entendo, mas minha vida não muda"</p>
-                    <p class="layer-desc">Fez o trabalho interno mas o resultado concreto não muda. Faltam variáveis externas.</p>
-                    <div class="layer-solution">
-                        <span class="layer-arrow">&#8594;</span>
-                        <span>Módulo 4 — O Externo</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Modules Section -->
-    <section class="section section-dark" id="modulos">
-        <div class="container">
-            <div class="section-header animate-in">
-                <span class="section-tag">Os Módulos</span>
-                <h2 class="section-title">Duas lentes, uma visão completa</h2>
-                <p class="section-subtitle">
-                    O Jogo da Alma opera em dois módulos que, juntos, criam um mapa completo de quem você é
-                    e por que você funciona do jeito que funciona.
-                </p>
-            </div>
-
-            <!-- Module 1 -->
-            <div class="module-block animate-in" id="modulo1">
-                <div class="module-header">
-                    <div class="module-badge">Módulo 1</div>
-                    <h3 class="module-title">Autoconhecimento</h3>
-                    <p class="module-tagline">Veja o que seu sistema está fazendo — e aprenda a atualizá-lo</p>
-                </div>
-
-                <div class="module-content">
-                    <div class="module-text">
-                        <p>
-                            O primeiro módulo funciona como um <strong>espelho inteligente</strong>.
-                            Ele mapeia seus padrões internos através dos 7 chakras, identificando quais estão
-                            <em>bloqueados</em> (energia suprimida) ou <em>excessivos</em> (energia desregulada).
-                        </p>
-                        <p>
-                            A partir da sua situação, o sistema traça a cadeia completa:
-                            <strong>pensamento &#8594; emoção &#8594; ação &#8594; resultado</strong>.
-                        </p>
-                    </div>
-
-                    <div class="module-steps">
-                        <div class="module-step">
-                            <div class="step-icon">&#128065;</div>
-                            <div>
-                                <h4>O Espelho</h4>
-                                <p>O que está acontecendo com você — mapeamento dos chakras ativos e padrões negativos em ação</p>
-                            </div>
-                        </div>
-                        <div class="module-step">
-                            <div class="step-icon">&#128300;</div>
-                            <div>
-                                <h4>A Fórmula</h4>
-                                <p>Por que você funciona assim — a origem evolutiva e pessoal da estratégia inconsciente</p>
-                            </div>
-                        </div>
-                        <div class="module-step">
-                            <div class="step-icon">&#9889;</div>
-                            <div>
-                                <h4>O Protocolo</h4>
-                                <p>O que fazer quando o padrão ativar — dissociar, lembrar e praticar com as Duas Mentes</p>
-                            </div>
-                        </div>
-                        <div class="module-step">
-                            <div class="step-icon">&#127760;</div>
-                            <div>
-                                <h4>O Externo</h4>
-                                <p>O que está acontecendo fora de você — diagnóstico das variáveis do mundo que você não controla</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="module-philosophy">
-                    <blockquote>
-                        "Todo comportamento negativo é uma estratégia inteligente que está desatualizada — nunca um defeito ou fraqueza."
-                    </blockquote>
-                </div>
-            </div>
-
-            <!-- Module 2 -->
-            <div class="module-block animate-in" id="modulo2">
-                <div class="module-header">
-                    <div class="module-badge module-badge-alt">Módulo 2</div>
-                    <h3 class="module-title">Personalidade</h3>
-                    <p class="module-tagline">Descubra seu perfil vibracional — e alinhe sua vida com quem você já é</p>
-                </div>
-
-                <div class="module-content">
-                    <div class="module-text">
-                        <p>
-                            O segundo módulo revela sua <strong>personalidade vibracional</strong>.
-                            Cada pessoa tem entre 1 a 3 chakras dominantes que funcionam como um
-                            <em>amplificador de 3x</em> sobre tudo que aquele chakra representa:
-                            necessidades, forças, fraquezas e vieses.
-                        </p>
-                        <p>
-                            A maioria dos problemas recorrentes tem raiz num <strong>desalinhamento</strong>
-                            entre seus chakras dominantes e a sua vida atual.
-                            A solução não é mudar quem você é. É <strong>alinhar a vida com quem você já é</strong>.
-                        </p>
-                    </div>
-
-                    <div class="module-steps">
-                        <div class="module-step">
-                            <div class="step-icon">&#127919;</div>
-                            <div>
-                                <h4>Diagnóstico Vibracional</h4>
-                                <p>Identificar qual chakra gera a emoção e se está no positivo (expansão) ou negativo (contração)</p>
-                            </div>
-                        </div>
-                        <div class="module-step">
-                            <div class="step-icon">&#128269;</div>
-                            <div>
-                                <h4>Desalinhamento</h4>
-                                <p>Cruzar seus chakras com ambiente, autocobrança, relacionamentos e decisões em ação</p>
-                            </div>
-                        </div>
-                        <div class="module-step">
-                            <div class="step-icon">&#9878;</div>
-                            <div>
-                                <h4>A Régua Certa</h4>
-                                <p>Parar de se cobrar com a régua errada e calibrar expectativas para sua personalidade</p>
-                            </div>
-                        </div>
-                        <div class="module-step">
-                            <div class="step-icon">&#129517;</div>
-                            <div>
-                                <h4>Recalibração</h4>
-                                <p>Perguntas e próximos passos concretos para realinhar sua vida com seu perfil</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="module-philosophy">
-                    <blockquote>
-                        "O ser humano é vibracional, não racional. A lógica serve à vibração, não o contrário."
-                    </blockquote>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7 Chakras Section -->
-    <section class="section" id="chakras">
-        <div class="container">
-            <div class="section-header animate-in">
-                <span class="section-tag">Os 7 Campos</span>
-                <h2 class="section-title">Os 7 chakras do sistema</h2>
-                <p class="section-subtitle">
-                    Cada chakra governa um campo específico da experiência humana.
-                    Entender seu estado — bloqueado, equilibrado ou excessivo — é o primeiro passo.
-                </p>
+                <span class="section-tag">Autoconhecimento</span>
+                <h2 class="section-title">Os 7 Chakras em detalhe</h2>
+                <p class="section-subtitle">Cada chakra governa um campo específico da experiência humana. Entender seu estado — bloqueado, equilibrado ou excessivo — é o primeiro passo.</p>
             </div>
 
             <div class="chakras-grid">
                 <a href="artigos/chakra-basico.html" class="chakra-card animate-in chakra-card-link" data-chakra="basico">
                     <div class="chakra-dot" style="--chakra-color: #EF4444"></div>
-                    <div class="chakra-info">
-                        <h4>Básico</h4>
-                        <p class="chakra-theme">Segurança e Estabilidade</p>
-                        <p class="chakra-personality">Conservador / Familiar</p>
-                    </div>
+                    <div class="chakra-info"><h4>Básico</h4><p class="chakra-theme">Segurança e Estabilidade</p><p class="chakra-personality">Conservador / Familiar</p></div>
                     <div class="chakra-details">
-                        <div class="chakra-detail-row">
-                            <span class="detail-label">Bloqueado</span>
-                            <span>"Não adianta tentar" — medo paralisante</span>
-                        </div>
-                        <div class="chakra-detail-row">
-                            <span class="detail-label excess">Excessivo</span>
-                            <span>"Preciso controlar tudo" — rigidez extrema</span>
-                        </div>
-                        <div class="chakra-detail-row">
-                            <span class="detail-label balanced">Capacidades</span>
-                            <span>Estabilidade, pragmatismo, persistência</span>
-                        </div>
+                        <div class="chakra-detail-row"><span class="detail-label">Bloqueado</span><span>"Não adianta tentar" — medo paralisante</span></div>
+                        <div class="chakra-detail-row"><span class="detail-label excess">Excessivo</span><span>"Preciso controlar tudo" — rigidez extrema</span></div>
+                        <div class="chakra-detail-row"><span class="detail-label balanced">Capacidades</span><span>Estabilidade, pragmatismo, persistência</span></div>
                     </div>
                     <div class="chakra-read-more">Ler artigo completo &#8594;</div>
                 </a>
-
                 <a href="artigos/chakra-sacral.html" class="chakra-card animate-in chakra-card-link" data-chakra="sacral">
                     <div class="chakra-dot" style="--chakra-color: #F97316"></div>
-                    <div class="chakra-info">
-                        <h4>Sacral</h4>
-                        <p class="chakra-theme">Prazer e Criatividade</p>
-                        <p class="chakra-personality">Criativo / Social</p>
-                    </div>
+                    <div class="chakra-info"><h4>Sacral</h4><p class="chakra-theme">Prazer e Criatividade</p><p class="chakra-personality">Criativo / Social</p></div>
                     <div class="chakra-details">
                         <div class="chakra-detail-row"><span class="detail-label">Bloqueado</span><span>"Prazer é fraqueza" — emoções suprimidas</span></div>
                         <div class="chakra-detail-row"><span class="detail-label excess">Excessivo</span><span>"Preciso de intensidade" — instabilidade</span></div>
@@ -368,14 +196,9 @@
                     </div>
                     <div class="chakra-read-more">Ler artigo completo &#8594;</div>
                 </a>
-
                 <a href="artigos/chakra-plexo-solar.html" class="chakra-card animate-in chakra-card-link" data-chakra="plexo">
                     <div class="chakra-dot" style="--chakra-color: #EAB308"></div>
-                    <div class="chakra-info">
-                        <h4>Plexo Solar</h4>
-                        <p class="chakra-theme">Poder e Identidade</p>
-                        <p class="chakra-personality">Ambicioso / Confiante</p>
-                    </div>
+                    <div class="chakra-info"><h4>Plexo Solar</h4><p class="chakra-theme">Poder e Identidade</p><p class="chakra-personality">Ambicioso / Confiante</p></div>
                     <div class="chakra-details">
                         <div class="chakra-detail-row"><span class="detail-label">Bloqueado</span><span>"Não sou bom o suficiente" — insegurança</span></div>
                         <div class="chakra-detail-row"><span class="detail-label excess">Excessivo</span><span>"Sou melhor que os outros" — arrogância</span></div>
@@ -383,14 +206,9 @@
                     </div>
                     <div class="chakra-read-more">Ler artigo completo &#8594;</div>
                 </a>
-
                 <a href="artigos/chakra-cardiaco.html" class="chakra-card animate-in chakra-card-link" data-chakra="cardiaco">
                     <div class="chakra-dot" style="--chakra-color: #22C55E"></div>
-                    <div class="chakra-info">
-                        <h4>Cardíaco</h4>
-                        <p class="chakra-theme">Amor e Conexão</p>
-                        <p class="chakra-personality">Empático / Amigável</p>
-                    </div>
+                    <div class="chakra-info"><h4>Cardíaco</h4><p class="chakra-theme">Amor e Conexão</p><p class="chakra-personality">Empático / Amigável</p></div>
                     <div class="chakra-details">
                         <div class="chakra-detail-row"><span class="detail-label">Bloqueado</span><span>"Não mereço ser amado" — coração fechado</span></div>
                         <div class="chakra-detail-row"><span class="detail-label excess">Excessivo</span><span>"Amor é sacrifício total" — autoanulação</span></div>
@@ -398,14 +216,9 @@
                     </div>
                     <div class="chakra-read-more">Ler artigo completo &#8594;</div>
                 </a>
-
                 <a href="artigos/chakra-laringeo.html" class="chakra-card animate-in chakra-card-link" data-chakra="laringeo">
                     <div class="chakra-dot" style="--chakra-color: #3B82F6"></div>
-                    <div class="chakra-info">
-                        <h4>Laríngeo</h4>
-                        <p class="chakra-theme">Expressão e Verdade</p>
-                        <p class="chakra-personality">Expressivo / Comunicativo</p>
-                    </div>
+                    <div class="chakra-info"><h4>Laríngeo</h4><p class="chakra-theme">Expressão e Verdade</p><p class="chakra-personality">Expressivo / Comunicativo</p></div>
                     <div class="chakra-details">
                         <div class="chakra-detail-row"><span class="detail-label">Bloqueado</span><span>"Se eu falar, vão me julgar" — silêncio</span></div>
                         <div class="chakra-detail-row"><span class="detail-label excess">Excessivo</span><span>"Eu sei o que é melhor" — não ouve</span></div>
@@ -413,14 +226,9 @@
                     </div>
                     <div class="chakra-read-more">Ler artigo completo &#8594;</div>
                 </a>
-
                 <a href="artigos/chakra-frontal.html" class="chakra-card animate-in chakra-card-link" data-chakra="frontal">
                     <div class="chakra-dot" style="--chakra-color: #8B5CF6"></div>
-                    <div class="chakra-info">
-                        <h4>Frontal</h4>
-                        <p class="chakra-theme">Clareza e Visão</p>
-                        <p class="chakra-personality">Intelectual / Curioso</p>
-                    </div>
+                    <div class="chakra-info"><h4>Frontal</h4><p class="chakra-theme">Clareza e Visão</p><p class="chakra-personality">Intelectual / Curioso</p></div>
                     <div class="chakra-details">
                         <div class="chakra-detail-row"><span class="detail-label">Bloqueado</span><span>"Não consigo entender" — confusão mental</span></div>
                         <div class="chakra-detail-row"><span class="detail-label excess">Excessivo</span><span>"Preciso entender tudo" — paralisia</span></div>
@@ -428,14 +236,9 @@
                     </div>
                     <div class="chakra-read-more">Ler artigo completo &#8594;</div>
                 </a>
-
                 <a href="artigos/chakra-coronario.html" class="chakra-card animate-in chakra-card-link" data-chakra="coronario">
                     <div class="chakra-dot" style="--chakra-color: #A855F7"></div>
-                    <div class="chakra-info">
-                        <h4>Coronário</h4>
-                        <p class="chakra-theme">Propósito e Consciência</p>
-                        <p class="chakra-personality">Espiritualista / Intuitivo</p>
-                    </div>
+                    <div class="chakra-info"><h4>Coronário</h4><p class="chakra-theme">Propósito e Consciência</p><p class="chakra-personality">Espiritualista / Intuitivo</p></div>
                     <div class="chakra-details">
                         <div class="chakra-detail-row"><span class="detail-label">Bloqueado</span><span>"A vida não tem sentido" — vazio</span></div>
                         <div class="chakra-detail-row"><span class="detail-label excess">Excessivo</span><span>"Estou mais evoluído" — fuga espiritual</span></div>
@@ -446,7 +249,7 @@
             </div>
 
             <div class="quiz-cta-banner animate-in">
-                <div class="quiz-cta-icon">🪷</div>
+                <div class="quiz-cta-icon">&#10022;</div>
                 <h3>Descubra seu Mapa Energético</h3>
                 <p>Responda o questionário e identifique quais chakras precisam de atenção na sua vida real — leva apenas alguns minutos.</p>
                 <a href="questionario.html" class="btn btn-primary">Fazer o Questionário</a>
@@ -454,129 +257,208 @@
         </div>
     </section>
 
-    <!-- How It Works Section -->
-    <section class="section section-dark" id="como-funciona">
+    <!-- Como Preencher Suas Frequências — Tabela -->
+    <section class="section" id="preenchimento">
         <div class="container">
             <div class="section-header animate-in">
-                <span class="section-tag">Na Prática</span>
-                <h2 class="section-title">Como o Jogo da Alma funciona</h2>
-                <p class="section-subtitle">
-                    O método opera em duas frentes simultâneas: o mundo interno e o mundo externo.
-                </p>
+                <span class="section-tag">A Chave do Jogo</span>
+                <h2 class="section-title">Como Preencher Suas Frequências</h2>
+                <p class="section-subtitle">A grande chave do Jogo da Alma: preencher as necessidades de uma forma positiva a curto e longo prazo, e de uma forma que seja positivo tanto para você como para as pessoas à sua volta.</p>
             </div>
 
-            <div class="how-grid">
-                <div class="how-card animate-in">
-                    <div class="how-number">1</div>
-                    <h4>Descreva sua situação</h4>
-                    <p>Conte o que está te incomodando, causando dor ou te travando. Quanto mais detalhes — o que aconteceu, o que sentiu, como agiu — mais precisa a análise.</p>
-                </div>
-                <div class="how-card animate-in">
-                    <div class="how-number">2</div>
-                    <h4>Receba o mapeamento</h4>
-                    <p>O sistema identifica seus chakras ativos, se estão bloqueados ou em excesso, e traça a cadeia pensamento-emoção-ação-resultado.</p>
-                </div>
-                <div class="how-card animate-in">
-                    <div class="how-number">3</div>
-                    <h4>Entenda a origem</h4>
-                    <p>Descubra por que seu sistema escolheu essa estratégia — da espécie e da sua história pessoal — e veja a intenção positiva por trás.</p>
-                </div>
-                <div class="how-card animate-in">
-                    <div class="how-number">4</div>
-                    <h4>Receba o protocolo</h4>
-                    <p>Aprenda a dissociar do padrão, lembrar a versão atualizada e praticar a mudança com ações concretas e específicas para o seu caso.</p>
-                </div>
-            </div>
-
-            <!-- Two Minds Model -->
-            <div class="two-minds animate-in">
-                <h3>O Modelo das Duas Mentes</h3>
-                <div class="minds-grid">
-                    <div class="mind-card mind-old">
-                        <div class="mind-label">Mente Antiga</div>
-                        <p>Inconsciente, automática, rápida. Roda a estratégia desatualizada. Age antes de você perceber.</p>
-                    </div>
-                    <div class="mind-vs">VS</div>
-                    <div class="mind-card mind-new">
-                        <div class="mind-label">Mente Nova</div>
-                        <p>Consciente, deliberada, mais lenta. Pode escolher uma resposta diferente. Ganha com prática.</p>
-                    </div>
-                </div>
-                <p class="minds-footer">O protocolo ensina como a Mente Nova vence no momento real — não na teoria.</p>
+            <div class="table-responsive animate-in">
+                <table class="jogo-table">
+                    <thead><tr>
+                        <th>Frequência</th><th>Necessidade</th><th>Forma Positiva</th><th>Forma Negativa</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="freq-badge" style="--accent-color:#EF4444; background:rgba(239,68,68,0.12); color:#EF4444; border:1px solid rgba(239,68,68,0.25)">Básico</span></td>
+                            <td>Segurança</td>
+                            <td class="col-positive">Construir estabilidade financeira, cuidar da saúde, criar uma casa segura, planejar o futuro</td>
+                            <td class="col-negative">Viver em medo constante, acumular riqueza obsessivamente, controlar pessoas</td>
+                        </tr>
+                        <tr>
+                            <td><span class="freq-badge" style="--accent-color:#F97316; background:rgba(249,115,22,0.12); color:#F97316; border:1px solid rgba(249,115,22,0.25)">Sacral</span></td>
+                            <td>Prazer</td>
+                            <td class="col-positive">Hobbies, arte, esportes, sexualidade saudável, viajar, explorar a vida</td>
+                            <td class="col-negative">Vícios, compulsões, hipersexualidade, drogas, fuga constante da realidade</td>
+                        </tr>
+                        <tr>
+                            <td><span class="freq-badge" style="--accent-color:#EAB308; background:rgba(234,179,8,0.12); color:#EAB308; border:1px solid rgba(234,179,8,0.25)">Plexo Solar</span></td>
+                            <td>Poder</td>
+                            <td class="col-positive">Desenvolver habilidades, superar desafios, construir algo significativo, liderar com responsabilidade</td>
+                            <td class="col-negative">Dominar pessoas, manipular, competir de forma destrutiva, obsessão por status</td>
+                        </tr>
+                        <tr>
+                            <td><span class="freq-badge" style="--accent-color:#22C55E; background:rgba(34,197,94,0.12); color:#22C55E; border:1px solid rgba(34,197,94,0.25)">Cardíaco</span></td>
+                            <td>Conexão</td>
+                            <td class="col-positive">Amizades verdadeiras, relações saudáveis, cooperação, empatia, ajudar</td>
+                            <td class="col-negative">Dependência emocional, manipulação afetiva, não colocar limites, sacrifício</td>
+                        </tr>
+                        <tr>
+                            <td><span class="freq-badge" style="--accent-color:#3B82F6; background:rgba(59,130,246,0.12); color:#3B82F6; border:1px solid rgba(59,130,246,0.25)">Laríngeo</span></td>
+                            <td>Expressão</td>
+                            <td class="col-positive">Falar a verdade, comunicar ideias, ensinar, criar arte e conteúdo</td>
+                            <td class="col-negative">Mentir, manipular narrativas, espalhar ódio, usar comunicação para atacar</td>
+                        </tr>
+                        <tr>
+                            <td><span class="freq-badge" style="--accent-color:#8B5CF6; background:rgba(139,92,246,0.12); color:#8B5CF6; border:1px solid rgba(139,92,246,0.25)">Frontal</span></td>
+                            <td>Conhecimento</td>
+                            <td class="col-positive">Aprender, estudar, refletir, compreender os sistemas da vida</td>
+                            <td class="col-negative">Arrogância intelectual, achar que sabe tudo, usar conhecimento para humilhar</td>
+                        </tr>
+                        <tr>
+                            <td><span class="freq-badge" style="--accent-color:#A855F7; background:rgba(168,85,247,0.12); color:#A855F7; border:1px solid rgba(168,85,247,0.25)">Coronário</span></td>
+                            <td>Sentido</td>
+                            <td class="col-positive">Espiritualidade saudável, propósito de vida, conexão com algo maior</td>
+                            <td class="col-negative">Fanatismo religioso, submissão cega a autoridades, fuga da realidade</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
 
-    <!-- Personality Types Section -->
+    <!-- Do Humano 1.0 ao 2.0 -->
+    <section class="section section-dark" id="evolucao">
+        <div class="container">
+            <div class="section-header animate-in">
+                <span class="section-tag">A Atualização</span>
+                <h2 class="section-title">Do Humano 1.0 ao Humano 2.0</h2>
+                <p class="section-subtitle">Nosso cérebro foi moldado durante centenas de milhares de anos em um ambiente hostil. Para vencer no Jogo da Alma, precisamos atualizar nosso software.</p>
+            </div>
+
+            <div class="evolucao-stats animate-in">
+                <div class="stat-card">
+                    <span class="stat-label">Expectativa de vida (1800)</span>
+                    <span class="stat-value">~33 anos</span>
+                </div>
+                <span class="stat-arrow">&#8594;</span>
+                <div class="stat-card highlight">
+                    <span class="stat-label">Expectativa de vida (2025)</span>
+                    <span class="stat-value">~73 anos</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Mortalidade infantil (1800)</span>
+                    <span class="stat-value">~43%</span>
+                </div>
+                <span class="stat-arrow">&#8594;</span>
+                <div class="stat-card highlight">
+                    <span class="stat-label">Mortalidade infantil (2025)</span>
+                    <span class="stat-value">~3,6%</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Pobreza extrema (1800)</span>
+                    <span class="stat-value">&gt;80%</span>
+                </div>
+                <span class="stat-arrow">&#8594;</span>
+                <div class="stat-card highlight">
+                    <span class="stat-label">Pobreza extrema (2025)</span>
+                    <span class="stat-value">~10%</span>
+                </div>
+            </div>
+
+            <div class="versoes-comparison animate-in">
+                <div class="versao-card v1">
+                    <div class="versao-header"><h3>Humano 1.0</h3><span class="versao-tag">Software Antigo</span></div>
+                    <ul>
+                        <li>Escassez</li><li>Sobrevivência</li><li>Medo</li>
+                        <li>Dominação</li><li>Separação</li><li>Procrastinação</li><li>Tribalismo</li>
+                    </ul>
+                </div>
+                <div class="versao-divider">
+                    <span>Atualização</span>
+                    <span class="divider-arrow">&#10230;</span>
+                </div>
+                <div class="versao-card v2">
+                    <div class="versao-header"><h3>Humano 2.0</h3><span class="versao-tag">Novo Software</span></div>
+                    <ul>
+                        <li>Abundância</li><li>Evolução</li><li>Coragem</li>
+                        <li>Cooperação</li><li>Integração</li><li>Ação consciente</li><li>Unidade</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Civilização 1.0 vs 2.0 -->
+            <div class="subsection-header animate-in">
+                <h3>Civilização 1.0 vs 2.0</h3>
+                <p>Não basta apenas nos atualizarmos — precisamos também atualizar o nosso ambiente e sociedade.</p>
+            </div>
+
+            <div class="table-responsive animate-in">
+                <table class="jogo-table">
+                    <thead><tr><th>Frequência</th><th>Civilização 1.0</th><th>Civilização 2.0</th></tr></thead>
+                    <tbody>
+                        <tr><td>Básico</td><td class="col-negative">Sociedades organizadas pelo medo</td><td class="col-positive">Estruturas que garantem segurança e estabilidade</td></tr>
+                        <tr><td>Sacral</td><td class="col-negative">Cultura do vício e consumo</td><td class="col-positive">Prazer consciente e criatividade</td></tr>
+                        <tr><td>Plexo Solar</td><td class="col-negative">Competição predatória</td><td class="col-positive">Liderança responsável, competição regulada</td></tr>
+                        <tr><td>Cardíaco</td><td class="col-negative">Polarização e tribalismo</td><td class="col-positive">Cooperação entre diferenças</td></tr>
+                        <tr><td>Laríngeo</td><td class="col-negative">Propaganda e manipulação</td><td class="col-positive">Comunicação transparente</td></tr>
+                        <tr><td>Frontal</td><td class="col-negative">Inconsciência, generalizações</td><td class="col-positive">Consciência, evolução, conhecimento integrado</td></tr>
+                        <tr><td>Coronário</td><td class="col-negative">Dogmas e submissão</td><td class="col-positive">Consciência e espiritualidade livre</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7 Personalidades (da home atual) -->
     <section class="section" id="personalidades">
         <div class="container">
             <div class="section-header animate-in">
                 <span class="section-tag">Personalidades</span>
                 <h2 class="section-title">7 perfis, 1 único você</h2>
-                <p class="section-subtitle">
-                    Seus 1 a 3 chakras dominantes amplificam em 3x tudo que representam.
-                    Entender seu perfil é parar de se cobrar com a régua errada.
-                </p>
+                <p class="section-subtitle">Seus 1 a 3 chakras dominantes amplificam em 3x tudo que representam. Entender seu perfil é parar de se cobrar com a régua errada.</p>
             </div>
 
             <div class="personalities-grid">
                 <a href="artigos/personalidade-basico.html" class="personality-card personality-card-link animate-in" style="--p-color: #EF4444">
-                    <div class="p-emoji">&#128308;</div>
-                    <h4>Conservador</h4>
+                    <div class="p-emoji">&#128308;</div><h4>Conservador</h4>
                     <p class="p-need">Segurança e previsibilidade</p>
                     <p class="p-strength">Lealdade, consistência, estabilidade</p>
                     <p class="p-shadow">Medo de mudança, rigidez, acomodação</p>
                     <div class="p-read-more">Ler perfil completo &#8594;</div>
                 </a>
-
                 <a href="artigos/personalidade-sacral.html" class="personality-card personality-card-link animate-in" style="--p-color: #F97316">
-                    <div class="p-emoji">&#128992;</div>
-                    <h4>Criativo</h4>
+                    <div class="p-emoji">&#128992;</div><h4>Criativo</h4>
                     <p class="p-need">Variedade e expressão criativa</p>
                     <p class="p-strength">Dinamismo, adaptabilidade, paixão</p>
                     <p class="p-shadow">Instabilidade, abandona projetos, impulsividade</p>
                     <div class="p-read-more">Ler perfil completo &#8594;</div>
                 </a>
-
                 <a href="artigos/personalidade-plexo-solar.html" class="personality-card personality-card-link animate-in" style="--p-color: #EAB308">
-                    <div class="p-emoji">&#9728;&#65039;</div>
-                    <h4>Ambicioso</h4>
+                    <div class="p-emoji">&#9728;&#65039;</div><h4>Ambicioso</h4>
                     <p class="p-need">Sucesso, destaque, conquista</p>
                     <p class="p-strength">Foco, determinação, liderança</p>
                     <p class="p-shadow">Arrogância, frieza, competitividade destrutiva</p>
                     <div class="p-read-more">Ler perfil completo &#8594;</div>
                 </a>
-
                 <a href="artigos/personalidade-cardiaco.html" class="personality-card personality-card-link animate-in" style="--p-color: #22C55E">
-                    <div class="p-emoji">&#128154;</div>
-                    <h4>Empático</h4>
+                    <div class="p-emoji">&#128154;</div><h4>Empático</h4>
                     <p class="p-need">Conexão emocional e ser útil</p>
                     <p class="p-strength">Compaixão, acolhimento, trabalho em equipe</p>
                     <p class="p-shadow">Dependência, autoanulação, sobrecarga</p>
                     <div class="p-read-more">Ler perfil completo &#8594;</div>
                 </a>
-
                 <a href="artigos/personalidade-laringeo.html" class="personality-card personality-card-link animate-in" style="--p-color: #3B82F6">
-                    <div class="p-emoji">&#128309;</div>
-                    <h4>Expressivo</h4>
+                    <div class="p-emoji">&#128309;</div><h4>Expressivo</h4>
                     <p class="p-need">Influência e ser ouvido</p>
                     <p class="p-strength">Comunicação poderosa, carisma, liderança</p>
                     <p class="p-shadow">Autoritarismo, não ouve, discussões</p>
                     <div class="p-read-more">Ler perfil completo &#8594;</div>
                 </a>
-
                 <a href="artigos/personalidade-frontal.html" class="personality-card personality-card-link animate-in" style="--p-color: #8B5CF6">
-                    <div class="p-emoji">&#128065;&#65039;</div>
-                    <h4>Intelectual</h4>
+                    <div class="p-emoji">&#128065;&#65039;</div><h4>Intelectual</h4>
                     <p class="p-need">Aprendizado e desafio mental</p>
                     <p class="p-strength">Visão fora da caixa, capacidade analítica</p>
                     <p class="p-shadow">Frieza emocional, paralisia por análise</p>
                     <div class="p-read-more">Ler perfil completo &#8594;</div>
                 </a>
-
                 <a href="artigos/personalidade-coronario.html" class="personality-card personality-card-link animate-in" style="--p-color: #A855F7">
-                    <div class="p-emoji">&#128081;</div>
-                    <h4>Espiritualista</h4>
+                    <div class="p-emoji">&#128081;</div><h4>Espiritualista</h4>
                     <p class="p-need">Transcendência e propósito</p>
                     <p class="p-strength">Sabedoria, paz interior, visão ampla</p>
                     <p class="p-shadow">Desconexão da realidade, anti-social, fuga</p>
@@ -593,55 +475,62 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- Os 3 Pilares -->
+    <section class="section section-dark" id="pilares">
+        <div class="container">
+            <div class="section-header animate-in">
+                <span class="section-tag">Os 3 Desafios</span>
+                <h2 class="section-title">Os Pilares Para Vencer o Jogo</h2>
+            </div>
+
+            <div class="desafios-grid">
+                <div class="desafio-card animate-in">
+                    <div class="desafio-num">1</div>
+                    <h3>Conhecimento</h3>
+                    <p>Saber como o jogo funciona e como vencer. Entender as 7 frequências e como preenchê-las de forma positiva.</p>
+                </div>
+                <div class="desafio-card animate-in">
+                    <div class="desafio-num">2</div>
+                    <h3>Atualização Pessoal</h3>
+                    <p>Atualizar seu software interno — do Humano 1.0 para o 2.0. Transcender os padrões primitivos de medo, escassez e dominação.</p>
+                </div>
+                <div class="desafio-card animate-in">
+                    <div class="desafio-num">3</div>
+                    <h3>Atualização Coletiva</h3>
+                    <p>Atualizar o ambiente e a sociedade em que vivemos. Fazer parte da mudança de uma civilização 1.0 para uma 2.0.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
     <section class="section section-cta" id="cta">
         <div class="container">
             <div class="cta-content animate-in">
                 <div class="cta-icon">&#10022;</div>
-                <h2>Pronto para se ver de verdade?</h2>
-                <p>
-                    O Jogo da Alma não promete cura instantânea ou respostas mágicas.
-                    Ele te mostra quem você é, por que funciona assim,
-                    e o que fazer diferente — com clareza, respeito e direção prática.
-                </p>
+                <h2>Pronto para jogar?</h2>
+                <p>O Jogo da Alma te mostra como a vida funciona, quais frequências precisam de atenção e como atualizar seu sistema operacional interno — com clareza, respeito e direção prática.</p>
                 <div class="cta-features">
-                    <div class="cta-feature">
-                        <span>&#10003;</span>
-                        Sem julgamento
-                    </div>
-                    <div class="cta-feature">
-                        <span>&#10003;</span>
-                        Sem jargão espiritual vazio
-                    </div>
-                    <div class="cta-feature">
-                        <span>&#10003;</span>
-                        Ações concretas e específicas
-                    </div>
-                    <div class="cta-feature">
-                        <span>&#10003;</span>
-                        Autonomia, não dependência
-                    </div>
+                    <div class="cta-feature"><span>&#10003;</span>7 frequências mapeadas</div>
+                    <div class="cta-feature"><span>&#10003;</span>Diagnóstico de chakras</div>
+                    <div class="cta-feature"><span>&#10003;</span>Perfil de personalidade</div>
+                    <div class="cta-feature"><span>&#10003;</span>Artigos detalhados</div>
                 </div>
-                <a href="#" class="btn btn-primary btn-lg" id="ctaMainBtn">Começar Minha Jornada</a>
+                <div class="hero-actions" style="justify-content: center">
+                    <a href="questionario.html" class="btn btn-primary">Quiz dos Chakras</a>
+                    <a href="questionario-personalidade.html" class="btn btn-ghost">Quiz Personalidade</a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span class="logo-icon">&#10022;</span>
-                    <span>Jogo da Alma</span>
-                </div>
-                <p class="footer-text">
-                    Autoconhecimento e transformação pessoal baseados em 7 chakras.
-                    <br>Não substitui acompanhamento profissional.
-                </p>
-                <p class="footer-copy">&copy; 2026 Jogo da Alma. Todos os direitos reservados.</p>
-            </div>
-        </div>
+        <div class="container"><div class="footer-content">
+            <div class="footer-brand"><span class="logo-icon">&#10022;</span><span>Jogo da Alma</span></div>
+            <p class="footer-text">Ajudar você a entender o jogo, para que você possa ter uma vida melhor — e para que você possa fazer parte da mudança de nossa sociedade.<br>Não substitui acompanhamento profissional.</p>
+            <p class="footer-copy">&copy; 2026 Jogo da Alma. Todos os direitos reservados.</p>
+        </div></div>
     </footer>
 
     <script src="script.js"></script>
