@@ -128,19 +128,35 @@ let currentChakra = 0;
 let page = 'blocos';
 const app = document.getElementById('quizApp');
 
+function isImpactful(v){ return v==='identifico'||v==='prejudica'; }
+
 function getTotalMarked(){
   let t=0;
-  CHAKRAS.forEach(c=>c.blocos.forEach(b=>{ if(respostas[c.id+'_'+b.id]) t++; }));
+  CHAKRAS.forEach(c=>c.blocos.forEach(b=>{ if(isImpactful(respostas[c.id+'_'+b.id])) t++; }));
   return t;
 }
 
 function chakraMarked(idx){
   const c=CHAKRAS[idx];
+  return c.blocos.filter(b=>isImpactful(respostas[c.id+'_'+b.id])).length;
+}
+
+function chakraAnsweredCount(idx){
+  const c=CHAKRAS[idx];
   return c.blocos.filter(b=>respostas[c.id+'_'+b.id]).length;
 }
 
+function chakraComplete(idx){
+  const c=CHAKRAS[idx];
+  return c.blocos.every(b=>respostas[c.id+'_'+b.id]);
+}
+
+function allChakrasComplete(){
+  return CHAKRAS.every((_,i)=>chakraComplete(i));
+}
+
 function getChakraData(chakra){
-  const marcados=chakra.blocos.filter(b=>respostas[chakra.id+'_'+b.id]);
+  const marcados=chakra.blocos.filter(b=>isImpactful(respostas[chakra.id+'_'+b.id]));
   const prejudicam=chakra.blocos.filter(b=>respostas[chakra.id+'_'+b.id]==='prejudica');
   const identificam=chakra.blocos.filter(b=>respostas[chakra.id+'_'+b.id]==='identifico');
   const resVal=respostas[chakra.id+'_resultado']||null;
@@ -169,8 +185,8 @@ function renderBlocos(){
 
   let h='<div class="quiz-header">';
   h+='<h1>Mapa dos Chakras</h1>';
-  h+='<p class="quiz-desc">Leia cada bloco e marque <strong>apenas os que te afetam hoje</strong>.</p>';
-  h+='<p class="quiz-hint">Não precisa marcar tudo — pule o que não se aplica.</p>';
+  h+='<p class="quiz-desc">Leia cada bloco e escolha entre as <strong>3 opções</strong>.</p>';
+  h+='<p class="quiz-hint">A opção <strong>"Me prejudica muito"</strong> é para questões que você considera ter alto impacto negativo na sua vida nesse momento.</p>';
   h+='</div>';
 
   h+='<div class="quiz-progress"><div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:'+progress+'%"></div></div>';
@@ -188,15 +204,25 @@ function renderBlocos(){
   });
   h+='</div>';
 
-  h+='<div class="quiz-chakra-title"><span class="chakra-emoji-lg">'+c.emoji+'</span><div><h2>Chakra '+esc(c.name)+'</h2><p class="chakra-sub">'+(cm>0?cm+' bloco'+(cm>1?'s':'')+' marcado'+(cm>1?'s':''):'Nenhum bloco marcado ainda')+'</p></div></div>';
+  const answered=chakraAnsweredCount(currentChakra);
+  const totalBlocos=c.blocos.length;
+  const isComplete=answered===totalBlocos;
+  let subText;
+  if(isComplete){
+    subText=cm>0?(cm+' bloco'+(cm>1?'s':'')+' marcado'+(cm>1?'s':'')+' como desequilíbrio'):'Nenhum desequilíbrio identificado';
+  } else {
+    subText=answered+' de '+totalBlocos+' blocos respondidos';
+  }
+  h+='<div class="quiz-chakra-title"><span class="chakra-emoji-lg">'+c.emoji+'</span><div><h2>Chakra '+esc(c.name)+'</h2><p class="chakra-sub'+(isComplete?'':' chakra-sub-pending')+'">'+subText+'</p></div></div>';
 
   h+='<div class="quiz-blocos">';
   c.blocos.forEach(b=>{
     const key=c.id+'_'+b.id;
     const val=respostas[key]||null;
-    const isI=val==='identifico',isP=val==='prejudica';
-    h+='<div class="bloco-card'+(isI?' selected-identifico':'')+(isP?' selected-prejudica':'')+'">';
-    h+='<div class="bloco-header"><span class="bloco-dot" style="background:'+c.color+'"></span><span class="bloco-tipo">'+esc(b.tipo)+'</span></div>';
+    const isN=val==='nao_identifico',isI=val==='identifico',isP=val==='prejudica';
+    const isUnanswered=!val;
+    h+='<div class="bloco-card'+(isN?' selected-nao-identifico':'')+(isI?' selected-identifico':'')+(isP?' selected-prejudica':'')+(isUnanswered?' bloco-unanswered':'')+'">';
+    h+='<div class="bloco-header"><span class="bloco-dot" style="background:'+c.color+'"></span><span class="bloco-tipo">'+esc(b.tipo)+'</span><span class="bloco-required">*</span></div>';
     h+='<p class="bloco-subtitulo">'+esc(b.subtitulo)+'</p>';
     h+='<div class="bloco-itens">';
     b.itens.forEach((item,i)=>{
@@ -204,8 +230,9 @@ function renderBlocos(){
     });
     h+='</div>';
     h+='<div class="bloco-actions">';
-    h+='<button class="bloco-btn'+(isI?' active-identifico':'')+'" onclick="toggleBloco(\''+key+'\',\'identifico\')">'+(isI?'✓ ':'')+'Me identifico</button>';
-    h+='<button class="bloco-btn'+(isP?' active-prejudica':'')+'" onclick="toggleBloco(\''+key+'\',\'prejudica\')">'+(isP?'⚠ ':'')+'Me prejudica muito</button>';
+    h+='<button class="bloco-btn'+(isN?' active-nao-identifico':'')+'" onclick="setBloco(\''+key+'\',\'nao_identifico\')">'+(isN?'✓ ':'')+'Não me identifico</button>';
+    h+='<button class="bloco-btn'+(isI?' active-identifico':'')+'" onclick="setBloco(\''+key+'\',\'identifico\')">'+(isI?'✓ ':'')+'Me identifico</button>';
+    h+='<button class="bloco-btn'+(isP?' active-prejudica':'')+'" onclick="setBloco(\''+key+'\',\'prejudica\')">'+(isP?'⚠ ':'')+'Me prejudica muito</button>';
     h+='</div></div>';
   });
 
@@ -234,12 +261,17 @@ function renderBlocos(){
 
   h+='</div>';
 
+  const currentComplete=chakraComplete(currentChakra);
+  if(!currentComplete){
+    h+='<p class="quiz-validation-msg">⚠ Responda todos os blocos deste chakra para continuar.</p>';
+  }
   h+='<div class="quiz-nav-bottom">';
   h+='<button class="quiz-btn-prev"'+(currentChakra===0?' disabled':'')+' onclick="goToChakra('+(currentChakra-1)+')">← Anterior</button>';
   if(currentChakra<CHAKRAS.length-1){
-    h+='<button class="quiz-btn-next" style="background:'+c.color+'" onclick="goToChakra('+(currentChakra+1)+')">Próximo →</button>';
+    h+='<button class="quiz-btn-next" style="background:'+(currentComplete?c.color:'#4b5563')+'"'+(currentComplete?'':' disabled')+' onclick="goToChakra('+(currentChakra+1)+')">Próximo →</button>';
   } else {
-    h+='<button class="quiz-btn-final" onclick="showFinal()">Ver Mapa Final ✨</button>';
+    const canFinal=allChakrasComplete();
+    h+='<button class="quiz-btn-final"'+(canFinal?'':' disabled')+' onclick="showFinal()">Ver Mapa Final ✨</button>';
   }
   h+='</div>';
 
@@ -367,7 +399,7 @@ window.downloadPDF=function(){
     var hasMark=false;
     c.blocos.forEach(function(b){
       var val=respostas[c.id+'_'+b.id];
-      if(!val)return;
+      if(!val||val==='nao_identifico')return;
       hasMark=true;
       checkPage(18);
       var isP=val==='prejudica';
@@ -549,9 +581,8 @@ function render(){
   else renderBlocos();
 }
 
-window.toggleBloco=function(key,val){
-  if(respostas[key]===val) delete respostas[key];
-  else respostas[key]=val;
+window.setBloco=function(key,val){
+  respostas[key]=val;
   render();
 };
 
@@ -571,12 +602,20 @@ window.togglePrioridade=function(chakraId){
 
 window.goToChakra=function(idx){
   if(idx<0||idx>=CHAKRAS.length) return;
+  if(idx===currentChakra+1 && !chakraComplete(currentChakra)){
+    alert('Responda todos os blocos deste chakra antes de avançar.');
+    return;
+  }
   currentChakra=idx;
   render();
   window.scrollTo({top:0,behavior:'smooth'});
 };
 
 window.showFinal=function(){
+  if(!allChakrasComplete()){
+    alert('Responda todos os blocos de todos os chakras antes de ver o mapa final.');
+    return;
+  }
   page='final';
   render();
   window.scrollTo({top:0,behavior:'smooth'});

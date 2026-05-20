@@ -148,6 +148,22 @@
     margin: 2px 0 0;
 }
 
+.quiz-chakra-title .chakra-sub-pending {
+    color: #FBBF24;
+    font-weight: 600;
+}
+
+.quiz-validation-msg {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #FBBF24;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 12px;
+    padding: 8px 14px;
+    margin: 18px 0 8px;
+}
+
 /* ----- Bloco Card ----- */
 .quiz-blocos {
     display: flex;
@@ -163,6 +179,11 @@
     transition: all 0.3s ease;
 }
 
+.bloco-card.selected-nao-identifico {
+    background: rgba(148, 163, 184, 0.04);
+    border: 2px solid rgba(148, 163, 184, 0.25);
+}
+
 .bloco-card.selected-identifico {
     background: rgba(251, 191, 36, 0.04);
     border: 2px solid rgba(251, 191, 36, 0.3);
@@ -171,6 +192,23 @@
 .bloco-card.selected-prejudica {
     background: rgba(239, 68, 68, 0.04);
     border: 2px solid rgba(239, 68, 68, 0.3);
+}
+
+.bloco-card.bloco-unanswered {
+    border: 2px dashed rgba(139, 92, 246, 0.35);
+}
+
+.bloco-required {
+    color: #F87171;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-left: 2px;
+}
+
+.bloco-card.selected-nao-identifico .bloco-required,
+.bloco-card.selected-identifico .bloco-required,
+.bloco-card.selected-prejudica .bloco-required {
+    display: none;
 }
 
 .bloco-header {
@@ -232,25 +270,36 @@
 
 .bloco-actions {
     display: flex;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
 .bloco-btn {
-    flex: 1;
-    padding: 8px 12px;
+    flex: 1 1 calc(33% - 6px);
+    min-width: 0;
+    padding: 8px 8px;
     border-radius: 20px;
     border: 1.5px solid var(--surface-light);
     background: transparent;
     color: var(--text-muted);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
     font-family: var(--font-body);
+    text-align: center;
+    line-height: 1.2;
 }
 
 .bloco-btn:hover {
     border-color: rgba(167, 139, 250, 0.3);
+}
+
+.bloco-btn.active-nao-identifico {
+    border-color: rgba(148, 163, 184, 0.5);
+    background: rgba(148, 163, 184, 0.08);
+    color: #CBD5E1;
+    font-weight: 600;
 }
 
 .bloco-btn.active-identifico {
@@ -265,6 +314,14 @@
     background: rgba(239, 68, 68, 0.08);
     color: #F87171;
     font-weight: 600;
+}
+
+@media (max-width: 420px) {
+    .bloco-btn {
+        flex: 1 1 100%;
+        padding: 9px 12px;
+        font-size: 0.78rem;
+    }
 }
 
 /* ----- Resultado Card ----- */
@@ -422,15 +479,26 @@
     color: #fff;
 }
 
+.quiz-btn-next:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
 .quiz-btn-final {
     border: none;
     background: linear-gradient(135deg, #8B5CF6, #EC4899);
     color: #fff;
 }
 
-.quiz-btn-final:hover {
+.quiz-btn-final:hover:not(:disabled) {
     transform: translateY(-1px);
     box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+}
+
+.quiz-btn-final:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    background: #4b5563;
 }
 
 /* ============================================================
