@@ -885,6 +885,33 @@ const TAB_LOADING_MESSAGES = {
 
 const API_ENDPOINT = '/api/analyze';
 
+function escapeHtmlSafe(s) {
+    const div = document.createElement('div');
+    div.textContent = s == null ? '' : String(s);
+    return div.innerHTML;
+}
+
+function renderChatMarkdown(raw) {
+    let t = String(raw == null ? '' : raw)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/__([^_]+)__/g, '<b>$1</b>');
+    t = t.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, '$1<i>$2</i>');
+    const lines = t.split('\n');
+    let html = '', inList = false;
+    for (const line of lines) {
+        const m = line.match(/^\s*[-•]\s+(.*)$/);
+        if (m) {
+            if (!inList) { html += '<ul>'; inList = true; }
+            html += '<li>' + m[1] + '</li>';
+        } else {
+            if (inList) { html += '</ul>'; inList = false; }
+            if (line.trim() !== '') html += '<p>' + line + '</p>';
+        }
+    }
+    if (inList) html += '</ul>';
+    return html || '<p></p>';
+}
+
 class JogoDaAlmaGerador {
     constructor() {
         this.reportHtml = '';
@@ -893,6 +920,8 @@ class JogoDaAlmaGerador {
         this.tabContents = { mapa: null, completo: null, lembretes: null, acoes: null };
         this.generatingTab = null;
         this.isGenerating = false;
+        this.chatHistory = [];
+        this.chatStreaming = false;
         this.init();
     }
 
@@ -916,6 +945,10 @@ class JogoDaAlmaGerador {
         this.openTabBtn = document.getElementById('openTabBtn');
         this.newAnalysisBtn = document.getElementById('newAnalysisBtn');
         this.ctaBtn = document.getElementById('ctaBtn');
+        this.chatMessages = document.getElementById('chatMessages');
+        this.chatSuggest = document.getElementById('chatSuggest');
+        this.chatInput = document.getElementById('chatInput');
+        this.chatSend = document.getElementById('chatSend');
     }
 
     bindEvents() {
@@ -926,6 +959,14 @@ class JogoDaAlmaGerador {
         this.openTabBtn.addEventListener('click', () => this.openInNewTab());
         this.newAnalysisBtn.addEventListener('click', () => this.resetForm());
         this.ctaBtn.addEventListener('click', () => document.getElementById('ferramenta').scrollIntoView({ behavior: 'smooth' }));
+        this.chatSend.addEventListener('click', () => this.sendChat());
+        this.chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.sendChat(); }
+        });
+        this.chatInput.addEventListener('input', () => {
+            this.chatInput.style.height = 'auto';
+            this.chatInput.style.height = Math.min(this.chatInput.scrollHeight, 150) + 'px';
+        });
         window.addEventListener('message', (e) => {
             if (!e.data || e.data.source !== 'soul-game-report') return;
             if (e.data.type === 'generate-tab') this.generateTab(e.data.tab);
@@ -950,6 +991,11 @@ class JogoDaAlmaGerador {
         this.lastName = name;
         this.lastSituation = situation;
         this.tabContents = { mapa: null, completo: null, lembretes: null, acoes: null };
+        this.chatHistory = [];
+        if (this.chatMessages) {
+            this.chatMessages.innerHTML = '';
+            this.chatSuggest.innerHTML = '';
+        }
         this.isGenerating = true;
         this.generateBtn.disabled = true;
         this.userInput.disabled = true;
@@ -1146,6 +1192,219 @@ class JogoDaAlmaGerador {
         if (!this.generatingTab) {
             this.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+        if (this.tabContents.mapa && this.chatHistory.length === 0) {
+            this.initChat();
+        }
+    }
+
+    initChat() {
+        this.chatHistory = [];
+        this.chatMessages.innerHTML = '';
+        const name = this.lastName || 'you';
+        const primary = this.extractMapHighlight(this.tabContents.mapa);
+        const welcome = primary
+            ? `Ready, ${escapeHtmlSafe(name)}. Your map points to <b>${escapeHtmlSafe(primary)}</b> as the main leverage — the place where the smallest move shifts the rest. Ask anything: why these two forces clash, what to do first, how to act without erasing yourself, or request a sample script.`
+            : `Ready, ${escapeHtmlSafe(name)}. Your Situation Map is ready. Ask anything about the two forces, your chakras, the prescription, or how to take the first step.`;
+        this.appendChat('ai', welcome, true);
+        this.chatHistory.push({
+            role: 'assistant',
+            content: primary
+                ? `Ready, ${name}. Your map points to ${primary} as the main leverage. Ask anything about your analysis.`
+                : `Ready, ${name}. Your Situation Map is ready. Ask anything about your analysis.`
+        });
+        this.renderChatSuggestions(primary);
+        this.chatInput.value = '';
+        this.chatInput.style.height = 'auto';
+    }
+
+    extractMapHighlight(mapHtml) {
+        if (!mapHtml) return '';
+        const text = this.stripHtml(mapHtml);
+        const primaryMatch = text.match(/Primary[^:]*:\s*([^.|\n]+)/i);
+        if (primaryMatch) return primaryMatch[1].trim().slice(0, 80);
+        const forceMatch = text.match(/(?:Legitimate force|Force that acts)[^:]*:\s*([^.|\n]+)/i);
+        if (forceMatch) return forceMatch[1].trim().slice(0, 80);
+        return '';
+    }
+
+    renderChatSuggestions(primary) {
+        const suggestions = primary
+            ? [
+                `Why is ${primary} the main focus?`,
+                'What are the two forces in conflict?',
+                "What's the first practical step?",
+                'How do I do this without erasing myself?',
+                'Give me a sample script for this situation.'
+            ]
+            : [
+                'What are the two forces in conflict?',
+                'Which chakra should I focus on first?',
+                "What's the first practical step?",
+                'How do I do this without erasing myself?',
+                'Give me a sample script for this situation.'
+            ];
+        this.chatSuggest.innerHTML = suggestions.map(s =>
+            `<button type="button" class="chat-chip">${escapeHtmlSafe(s)}</button>`
+        ).join('');
+        this.chatSuggest.querySelectorAll('.chat-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                if (this.chatStreaming) return;
+                this.chatInput.value = chip.textContent;
+                this.sendChat();
+            });
+        });
+    }
+
+    appendChat(role, html, isHtml) {
+        const wrap = document.createElement('div');
+        wrap.className = 'chat-msg ' + (role === 'user' ? 'user' : 'ai');
+        const avatar = document.createElement('div');
+        avatar.className = 'chat-avatar ' + (role === 'user' ? 'me' : 'ai');
+        avatar.textContent = role === 'user' ? 'Me' : '✦';
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble';
+        bubble.innerHTML = isHtml ? html : renderChatMarkdown(html);
+        wrap.appendChild(avatar);
+        wrap.appendChild(bubble);
+        this.chatMessages.appendChild(wrap);
+        this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+        return bubble;
+    }
+
+    buildChatContext() {
+        const tabs = {};
+        if (this.tabContents.mapa) tabs.situation_map = this.stripHtml(this.tabContents.mapa).slice(0, 6000);
+        if (this.tabContents.completo) tabs.full_report = this.stripHtml(this.tabContents.completo).slice(0, 6000);
+        if (this.tabContents.lembretes) tabs.reminders = this.stripHtml(this.tabContents.lembretes).slice(0, 4000);
+        if (this.tabContents.acoes) tabs.actions = this.stripHtml(this.tabContents.acoes).slice(0, 4000);
+        return {
+            name: this.lastName || '',
+            situation_report: this.lastSituation,
+            generated_tabs: tabs
+        };
+    }
+
+    buildChatSystemPrompt() {
+        const ctx = this.buildChatContext();
+        return `You are the Soul Game conversation companion. The person just received a structured analysis of their situation and now wants to GO DEEPER and ASK QUESTIONS. Answer based on the analysis context below.
+
+## HOW TO RESPOND
+- English, warm and precise, no mysticism or guru tone. Use the person's name when you have it.
+- Keep answers SHORT and direct (2–4 short paragraphs max, or a tight bullet list). Do not repeat the whole report — answer exactly what was asked.
+- Use **bold** sparingly for essentials. Bullet lists with "-" are fine.
+- Use movement verbs (navigate, hold, cross) — never promise permanent cure (the open ring reopens).
+- When it fits, ask ONE question back so they can resonate and go deeper — you are a navigator, not an oracle.
+
+## PRINCIPLES THAT MUST NOT BREAK
+- The goal is never "more." It is **proportional to the situation**. The solution is always proportional, never a pole (neither lack nor excess).
+- **Integration is not fusion**: fitting in is not becoming what the other wants or erasing yourself.
+- **Open ring**: the "after" is not permanent; the next situation reopens the game.
+- **Only the individual is measured** — never diagnose the other person involved.
+- **Two forces**: name the legitimate force and the brake when relevant.
+- **Old Mind × New Mind**: the problem is not knowing — it's that the Old Mind is faster.
+- **Positive intention**: the old program protects something they love; it is not the enemy.
+- Do not invent numbers or diagnoses that contradict the analysis. If they ask something outside scope, respond with good sense while keeping the method.
+
+## THE 7 CHAKRAS (reference)
+Root=security/belonging · Sacral=pleasure/emotion · Solar Plexus=power/identity · Heart=love/connection · Throat=truth/expression · Third Eye=clarity/perception · Crown=purpose/meaning. Each can be Lack, Proportional, or Excess.
+
+## ANALYSIS CONTEXT (base everything on this)
+${JSON.stringify(ctx, null, 1)}`;
+    }
+
+    async sendChat() {
+        if (this.chatStreaming) return;
+        const text = this.chatInput.value.trim();
+        if (!text) return;
+        if (!this.tabContents.mapa) {
+            this.appendChat('ai', 'Generate your Situation Map first, then we can talk about your results.', false);
+            return;
+        }
+
+        this.appendChat('user', text, false);
+        this.chatHistory.push({ role: 'user', content: text });
+        this.chatInput.value = '';
+        this.chatInput.style.height = 'auto';
+
+        this.chatStreaming = true;
+        this.chatSend.disabled = true;
+        const bubble = this.appendChat('ai', '', true);
+        bubble.classList.add('streaming');
+
+        try {
+            const messages = [
+                { role: 'system', content: this.buildChatSystemPrompt() },
+                ...this.chatHistory
+            ];
+            let acc = '';
+            const full = await this.streamChatAPI(messages, (delta) => {
+                acc += delta;
+                bubble.innerHTML = renderChatMarkdown(acc);
+                this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+            });
+            bubble.classList.remove('streaming');
+            bubble.innerHTML = renderChatMarkdown(full || acc);
+            this.chatHistory.push({ role: 'assistant', content: full || acc });
+        } catch (err) {
+            bubble.classList.remove('streaming');
+            bubble.innerHTML = renderChatMarkdown('I had trouble answering right now: ' + (err.message || err) + '\n\nPlease try again in a moment.');
+        } finally {
+            this.chatStreaming = false;
+            this.chatSend.disabled = false;
+            this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+        }
+    }
+
+    async streamChatAPI(messages, onDelta) {
+        const response = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                messages,
+                max_tokens: 1400,
+                temperature: 0.7
+            })
+        });
+
+        if (!response.ok) {
+            const contentType = response.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+                const errData = await response.json().catch(() => ({}));
+                const errMsg = typeof errData.error === 'string'
+                    ? errData.error
+                    : (errData.error && errData.error.message) || response.statusText;
+                throw new Error(errMsg);
+            }
+            throw new Error('Error ' + response.status + ': ' + response.statusText);
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let fullText = '';
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed || !trimmed.startsWith('data: ')) continue;
+                const data = trimmed.slice(6);
+                if (data === '[DONE]') continue;
+                try {
+                    const parsed = JSON.parse(data);
+                    const delta = parsed.choices && parsed.choices[0] && parsed.choices[0].delta && parsed.choices[0].delta.content;
+                    if (delta) {
+                        fullText += delta;
+                        if (onDelta) onDelta(delta);
+                    }
+                } catch (_) { /* skip malformed chunks */ }
+            }
+        }
+        return fullText;
     }
 
     postToFrame(msg) {
@@ -1193,6 +1452,9 @@ class JogoDaAlmaGerador {
         this.lastSituation = '';
         this.tabContents = { mapa: null, completo: null, lembretes: null, acoes: null };
         this.generatingTab = null;
+        this.chatHistory = [];
+        this.chatMessages.innerHTML = '';
+        this.chatSuggest.innerHTML = '';
         this.resultFrame.srcdoc = '';
         this.resultSection.style.display = 'none';
         this.errorMsg.style.display = 'none';
