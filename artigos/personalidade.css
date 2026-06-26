@@ -96,7 +96,7 @@
     }
 }
 
-/* ----- Trait Grid (Forças & Sombras) ----- */
+/* ----- Trait Grid (Strengths & Shadows) ----- */
 .trait-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -506,7 +506,7 @@
     }
 }
 
-/* ----- Ruler Grid (Autocobrança) ----- */
+/* ----- Ruler Grid (Self-Pressure) ----- */
 .ruler-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -734,7 +734,7 @@
     }
 }
 
-/* ----- Questions List (Recalibração) ----- */
+/* ----- Questions List (Recalibration) ----- */
 .questions-list {
     display: flex;
     flex-direction: column;
