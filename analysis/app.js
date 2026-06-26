@@ -883,10 +883,10 @@ const TAB_LOADING_MESSAGES = {
     acoes: "Building your action plan..."
 };
 
+const API_ENDPOINT = '/api/analyze';
+
 class JogoDaAlmaGerador {
     constructor() {
-        this.apiKey = localStorage.getItem('jda_api_key') || '';
-        this.model = localStorage.getItem('jda_model') || 'anthropic/claude-sonnet-4.6';
         this.reportHtml = '';
         this.lastName = '';
         this.lastSituation = '';
@@ -899,16 +899,9 @@ class JogoDaAlmaGerador {
     init() {
         this.cacheDOM();
         this.bindEvents();
-        this.loadSettings();
-        if (!this.apiKey) this.settingsPanel.classList.add('open');
     }
 
     cacheDOM() {
-        this.settingsToggle = document.getElementById('settingsToggle');
-        this.settingsPanel = document.getElementById('settingsPanel');
-        this.apiKeyInput = document.getElementById('apiKeyInput');
-        this.modelInput = document.getElementById('modelInput');
-        this.saveSettingsBtn = document.getElementById('saveSettingsBtn');
         this.nameInput = document.getElementById('nameInput');
         this.userInput = document.getElementById('userInput');
         this.charCount = document.getElementById('charCount');
@@ -926,9 +919,6 @@ class JogoDaAlmaGerador {
     }
 
     bindEvents() {
-        this.settingsToggle.addEventListener('click', () => this.settingsPanel.classList.toggle('open'));
-        this.saveSettingsBtn.addEventListener('click', () => this.saveSettings());
-        this.apiKeyInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.saveSettings(); });
         this.generateBtn.addEventListener('click', () => this.handleGenerate());
         this.userInput.addEventListener('input', () => this.updateCharCount());
         this.userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) this.handleGenerate(); });
@@ -942,20 +932,6 @@ class JogoDaAlmaGerador {
         });
     }
 
-    loadSettings() {
-        if (this.apiKey) this.apiKeyInput.value = this.apiKey;
-        if (this.model) this.modelInput.value = this.model;
-    }
-
-    saveSettings() {
-        this.apiKey = this.apiKeyInput.value.trim();
-        this.model = this.modelInput.value.trim() || 'anthropic/claude-sonnet-4.6';
-        localStorage.setItem('jda_api_key', this.apiKey);
-        localStorage.setItem('jda_model', this.model);
-        this.settingsPanel.classList.remove('open');
-        if (this.apiKey) this.showToast('Settings saved');
-    }
-
     updateCharCount() {
         const len = this.userInput.value.length;
         this.charCount.textContent = len > 0 ? (len + ' characters') : '';
@@ -966,11 +942,6 @@ class JogoDaAlmaGerador {
         const name = this.nameInput.value.trim();
         if (this.isGenerating) return;
 
-        if (!this.apiKey) {
-            this.showToast('Set up your API key first (click Settings)', true);
-            this.settingsPanel.classList.add('open');
-            return;
-        }
         if (situation.length < 30) {
             this.showToast('Describe the situation in more detail for an accurate analysis', true);
             return;
@@ -1006,7 +977,7 @@ class JogoDaAlmaGerador {
     async generate(name, situation) {
         try {
             const userContent = (name ? ('Name: ' + name + '\n\n') : '') + 'Report:\n' + situation;
-            const fullText = await this.callOpenRouter(MAP_SYSTEM_PROMPT, userContent, 16000);
+            const fullText = await this.callAnalysisAPI(MAP_SYSTEM_PROMPT, userContent, 16000);
             const mapHtml = this.extractSingleTab(fullText, 'mapa');
             if (!mapHtml) {
                 throw new Error('The model response was not in the expected format (Map tab missing). Try again.');
@@ -1016,7 +987,7 @@ class JogoDaAlmaGerador {
         } catch (err) {
             this.stopLoadingMessages();
             this.statusBox.style.display = 'none';
-            this.errorMsg.innerHTML = '<strong>Error generating analysis:</strong> ' + this.escapeHtml(err.message) + '<br><br>Check your API key and model, then try again.';
+            this.errorMsg.innerHTML = '<strong>Error generating analysis:</strong> ' + this.escapeHtml(err.message) + '<br><br>Please try again in a moment.';
             this.errorMsg.style.display = 'block';
         } finally {
             this.stopLoadingMessages();
@@ -1029,17 +1000,13 @@ class JogoDaAlmaGerador {
     async generateTab(tabId) {
         if (!TAB_META[tabId]) return;
         if (this.tabContents[tabId] || this.generatingTab || !this.lastSituation) return;
-        if (!this.apiKey) {
-            this.showToast('Set up your API key first (click Settings)', true);
-            return;
-        }
 
         this.generatingTab = tabId;
         this.postToFrame({ type: 'tab-loading', tab: tabId, message: TAB_LOADING_MESSAGES[tabId] });
 
         try {
             const userContent = this.buildTabUserContent(tabId);
-            const fullText = await this.callOpenRouter(buildTabSystemPrompt(tabId), userContent, 16000);
+            const fullText = await this.callAnalysisAPI(buildTabSystemPrompt(tabId), userContent, 16000);
             const tabHtml = this.extractSingleTab(fullText, tabId);
             if (!tabHtml) {
                 throw new Error('Invalid format for ' + TAB_META[tabId].title + '. Try again.');
@@ -1067,30 +1034,30 @@ class JogoDaAlmaGerador {
         return s;
     }
 
-    async callOpenRouter(systemPrompt, userContent, maxTokens) {
-        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    async callAnalysisAPI(systemPrompt, userContent, maxTokens) {
+        const response = await fetch(API_ENDPOINT, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + this.apiKey,
-                'HTTP-Referer': window.location.href,
-                'X-Title': 'Soul Game Analysis Generator'
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                model: this.model,
                 messages: [
                     { role: 'system', content: systemPrompt },
                     { role: 'user', content: userContent }
                 ],
-                stream: true,
                 max_tokens: maxTokens || 16000,
                 temperature: 0.8
             })
         });
 
         if (!response.ok) {
-            const errData = await response.json().catch(() => ({}));
-            throw new Error((errData.error && errData.error.message) || ('Error ' + response.status + ': ' + response.statusText));
+            const contentType = response.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+                const errData = await response.json().catch(() => ({}));
+                const errMsg = typeof errData.error === 'string'
+                    ? errData.error
+                    : (errData.error && errData.error.message) || response.statusText;
+                throw new Error(errMsg);
+            }
+            throw new Error('Error ' + response.status + ': ' + response.statusText);
         }
 
         const reader = response.body.getReader();
