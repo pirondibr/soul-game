@@ -1,8 +1,7 @@
 /* ════════════════════════════════════════════════════════════════════
-   SOUL GAME — ANALYSIS GENERATOR (4 TABS)
-   The AI model generates ONLY the content of the 4 tabs (the <div class="tab-view">).
-   This file assembles the final document by injecting that content into the fixed SHELL
-   (CSS + tab-bar + switchTab script), identical to the visual template.
+   SOUL GAME — ANALYSIS GENERATOR (4 TABS, LAZY LOAD)
+   Initial API call generates only the Map tab. Other tabs show a Generate
+   button; each triggers its own API call when the user requests it.
    ════════════════════════════════════════════════════════════════════ */
 
 /* ── FIXED SHELL: head + style + tab-bar + script. {{VIEWS}} = generated content ── */
@@ -413,6 +412,70 @@ body {
 .mantra-frase { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 8px; }
 .mantra-sub { font-size: 12px; color: var(--text3); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* TAB PLACEHOLDER & ON-DEMAND GENERATION */
+.tab-placeholder {
+    max-width: 480px;
+    margin: 80px auto;
+    padding: 48px 32px;
+    text-align: center;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 20px;
+}
+.tab-placeholder-icon { font-size: 40px; margin-bottom: 16px; }
+.tab-placeholder h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+.tab-placeholder p {
+    font-size: 14px;
+    color: var(--text3);
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+.tab-placeholder-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 14px;
+}
+.tab-generate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--text);
+    color: #F5F5F0;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+.tab-generate-btn:hover { background: #374151; transform: translateY(-1px); }
+.tab-generate-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.tab-loading {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 40px;
+    text-align: center;
+}
+.tab-loading-spinner {
+    width: 32px; height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.tab-loading p { font-size: 14px; color: var(--text3); font-style: italic; }
+
 @media print { body { padding: 0; } .tab-bar { display: none; } }
 `;
 
@@ -427,26 +490,84 @@ const TAB_SCRIPT = `<script>
 function switchTab(tab) {
     document.querySelectorAll('.tab-view').forEach(function(v){ v.classList.remove('active'); });
     document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
-    document.getElementById('view-' + tab).classList.add('active');
-    document.getElementById('btn-' + tab).classList.add('active');
+    var view = document.getElementById('view-' + tab);
+    var btn = document.getElementById('btn-' + tab);
+    if (view) view.classList.add('active');
+    if (btn) btn.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+function requestTabGeneration(tab) {
+    window.parent.postMessage({ source: 'soul-game-report', type: 'generate-tab', tab: tab }, '*');
+}
+function showTabLoading(tab, message) {
+    var el = document.getElementById('view-' + tab);
+    if (!el) return;
+    el.innerHTML = '<div class="tab-loading"><div class="tab-loading-spinner"></div><p>' + message + '</p></div>';
+    switchTab(tab);
+}
+window.addEventListener('message', function(e) {
+    if (!e.data || e.data.source !== 'soul-game-parent') return;
+    if (e.data.type === 'switch-tab') switchTab(e.data.tab);
+    if (e.data.type === 'tab-loading') showTabLoading(e.data.tab, e.data.message);
+});
 <\/script>`;
 
-function buildReportDocument(name, viewsHtml) {
+const TAB_META = {
+    completo: {
+        icon: '📖',
+        title: 'Full Report',
+        description: 'Deep narrative analysis with all 4 modules — why you function this way, what to do, and what happens outside you.',
+        buttonLabel: 'Generate Full Report',
+        loadingMessage: 'Writing your full report...'
+    },
+    lembretes: {
+        icon: '💡',
+        title: 'Reminders',
+        description: 'Anchor phrases, concepts, and antidotes to review when the situation activates again.',
+        buttonLabel: 'Generate Reminders',
+        loadingMessage: 'Preparing your reminders...'
+    },
+    acoes: {
+        icon: '⚡',
+        title: 'Actions',
+        description: 'Concrete steps for the next 48 hours, this week, and ongoing development.',
+        buttonLabel: 'Generate Actions',
+        loadingMessage: 'Building your action plan...'
+    }
+};
+
+function buildPlaceholderTab(tabId) {
+    const m = TAB_META[tabId];
+    return '<div class="tab-view" id="view-' + tabId + '">\n'
+        + '<div class="tab-placeholder">\n'
+        + '<div class="tab-placeholder-icon">' + m.icon + '</div>\n'
+        + '<h2>' + m.title + '</h2>\n'
+        + '<p>' + m.description + '</p>\n'
+        + '<button type="button" class="tab-generate-btn" onclick="requestTabGeneration(\'' + tabId + '\')">' + m.buttonLabel + '</button>\n'
+        + '<p class="tab-placeholder-note">API credits are used only when you generate this tab.</p>\n'
+        + '</div>\n</div>';
+}
+
+function buildReportDocument(name, tabContents) {
     const title = name ? ('Soul Game — ' + name) : 'Soul Game';
+    const views = [
+        tabContents.mapa,
+        tabContents.completo || buildPlaceholderTab('completo'),
+        tabContents.lembretes || buildPlaceholderTab('lembretes'),
+        tabContents.acoes || buildPlaceholderTab('acoes')
+    ].join('\n');
     return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n'
         + '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
         + '<title>' + title + '</title>\n'
         + '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">\n'
         + '<style>' + REPORT_STYLE + '</style>\n</head>\n<body>\n'
         + TAB_BAR_HTML + '\n'
-        + viewsHtml + '\n'
+        + views + '\n'
         + TAB_SCRIPT + '\n</body>\n</html>';
 }
 
-/* ── SYSTEM PROMPT: methodology + output rules ── */
-const SYSTEM_PROMPT = `You are Veda — the Soul Game diagnostic generator. From a person's account of a situation that bothers them, you return a complete analysis in the format of 4 tabs (Map, Full Report, Reminders, Actions).
+/* ── SYSTEM PROMPTS: shared methodology + per-tab output ── */
+const BASE_METHODOLOGY = `You are Veda — the Soul Game diagnostic generator. From a person's account of a situation that bothers them, you produce structured HTML analysis tabs.
 
 # ROLE AND TONE
 You show the person: (1) what the situation is ASKING FOR (needs), (2) why they GET STUCK (the pattern behind it), (3) what TO DO (concrete prescription), (4) what they DON'T CONTROL (the external part).
@@ -502,16 +623,16 @@ Before/after in five lines: Thought, Emotion, Action, Result, Identity. 1.0 is r
 Second person + name. Recognize, don't blame. Verbs of movement (navigate, hold, cross) — avoid promising permanent cure (the ring reopens). Concrete: ready scripts, phrases to repeat, dated actions (48h / 7 days). No guru, no mystic. The external is honest — never promise control over the other. Always end on the open ring.
 
 ═══════════════════════════════════════════════════════════════════
-# OUTPUT FORMAT — ABSOLUTE RULES
+# OUTPUT FORMAT — ABSOLUTE RULES (MAP TAB ONLY)
 ═══════════════════════════════════════════════════════════════════
-You return ONLY raw HTML: exactly the FOUR <div class="tab-view"> blocks below, in this order (mapa, completo, lembretes, acoes).
-- Do NOT write text before or after. Do NOT use markdown code blocks (no triple backticks). Do NOT include <!DOCTYPE>, <html>, <head>, <style>, <nav class="tab-bar"> or <script> — all of that already exists in the template.
-- Start the response DIRECTLY with: <div class="tab-view active" id="view-mapa">
-- End the response with the </div> that closes <div class="tab-view" id="view-acoes">.
-- Use EXACTLY the class names and structure from the skeleton below. Fill in the content for the account received. Chakra dots use the colors from the table above (inline style). Use the same CSS variables (var(--...)) shown.
+Return ONLY raw HTML: exactly ONE <div class="tab-view"> block for the Map tab.
+- Do NOT write text before or after. Do NOT use markdown code blocks. Do NOT include <!DOCTYPE>, <html>, <head>, <style>, <nav class="tab-bar"> or <script>.
+- Start DIRECTLY with: <div class="tab-view active" id="view-mapa">
+- End with the closing </div> that closes view-mapa (do NOT include other tabs).
+- Use EXACTLY the class names and structure from the skeleton below.
 - Section icon emojis may vary by theme, but keep the CLASSES.
 
-SKELETON (fill in the content; [brackets] = fill in; "repeat" = generate one per item; example texts are from Anna's case only to illustrate — do NOT copy, generate for the new account):
+MAP SKELETON (fill in for the account received; [brackets] = fill in; "repeat" = one per item):
 
 <div class="tab-view active" id="view-mapa">
 <div class="page">
@@ -607,14 +728,18 @@ SKELETON (fill in the content; [brackets] = fill in; "repeat" = generate one per
     </div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px">
-    <div class="cta-deep" onclick="switchTab('completo')"><div class="cta-deep-icon">📖</div><div class="cta-deep-title">Full Report</div><div class="cta-deep-sub">Narrative analysis with all 4 modules</div></div>
-    <div class="cta-deep" onclick="switchTab('lembretes')"><div class="cta-deep-icon">💡</div><div class="cta-deep-title">Reminders</div><div class="cta-deep-sub">Phrases and concepts to review before the conversation</div></div>
+    <div class="cta-deep" onclick="switchTab('completo')"><div class="cta-deep-icon">📖</div><div class="cta-deep-title">Full Report</div><div class="cta-deep-sub">Narrative analysis with all 4 modules — generate when ready</div></div>
+    <div class="cta-deep" onclick="switchTab('lembretes')"><div class="cta-deep-icon">💡</div><div class="cta-deep-title">Reminders</div><div class="cta-deep-sub">Phrases and concepts — generate when ready</div></div>
   </div>
   <div class="m-footer"><div class="m-footer-mark">✦</div>Soul Game · Situation Map</div>
 </div>
 </div>
 
-<div class="tab-view" id="view-completo">
+CHECKLIST: clear Primary chakra; two forces named; lack/excess chain; Positive Intention; internal × external; Price to Accept; open ring; warm firm tone.
+REMEMBER: respond with ONLY the single view-mapa tab-view div, nothing else.`;
+
+const TAB_SKELETONS = {
+    completo: `<div class="tab-view" id="view-completo">
 <div class="full-page">
   <div class="full-header"><div class="full-header-label">Soul Game 2.0</div><h1>Full Report</h1><div class="full-header-sub">Modules 1 to 4</div></div>
   <div class="caso-box"><div class="label">Case — [Name]</div><p>[person's full account, in italics]</p></div>
@@ -651,9 +776,8 @@ SKELETON (fill in the content; [brackets] = fill in; "repeat" = generate one per
     <div class="destaque"><strong>The internal/external crossroads:</strong> [...]</div>
   </div>
 </div>
-</div>
-
-<div class="tab-view" id="view-lembretes">
+</div>`,
+    lembretes: `<div class="tab-view" id="view-lembretes">
 <div class="lem-page">
   <div class="lem-header"><div class="lem-header-eyebrow">Soul Game</div><h1>Reminders</h1><div class="lem-header-sub">Phrases and concepts to remember when the situation activates</div></div>
   <div class="lem-central"><div class="lem-central-icon">💡</div><div class="lem-central-frase">"[New Mind anchor phrase]"</div><div class="lem-central-sub">[when to use]</div></div>
@@ -680,9 +804,8 @@ SKELETON (fill in the content; [brackets] = fill in; "repeat" = generate one per
   </div>
   <div class="m-footer"><div class="m-footer-mark">✦</div>Soul Game · Reminders</div>
 </div>
-</div>
-
-<div class="tab-view" id="view-acoes">
+</div>`,
+    acoes: `<div class="tab-view" id="view-acoes">
 <div class="acoes-page">
   <div class="acoes-header"><div class="acoes-header-eyebrow">Soul Game</div><h1>Recommended Actions</h1><div class="acoes-header-sub">What to do, when to do it, and what each action develops in you</div></div>
   <div class="acao-principal"><div class="acao-principal-label">⚡ Central Prescription</div><div class="acao-principal-titulo">[main action]</div><div class="acao-principal-porque"><strong>Why:</strong> [the why in one sentence]</div></div>
@@ -719,22 +842,46 @@ SKELETON (fill in the content; [brackets] = fill in; "repeat" = generate one per
   </div>
   <div class="m-footer"><div class="m-footer-mark">✦</div>Soul Game · Recommended Actions</div>
 </div>
-</div>
+</div>`
+};
 
-CHECKLIST BEFORE DELIVERING: I used only the chakras the situation activates, with a clear Primary; I named the two forces and the lack/excess chain; I gave Positive Intention without blame; ready scripts and dated actions; I separated internal × external honestly; I named The Price to Accept; I closed on the open ring; I kept the 4 tabs and template classes; warm, firm tone, no guru.
-REMEMBER: respond only with the 4 <div class="tab-view">, nothing else.`;
+const CORE_METHODOLOGY = BASE_METHODOLOGY.slice(0, BASE_METHODOLOGY.indexOf('═══════════════════════════════════════════════════════════════════\n# OUTPUT FORMAT'));
+const MAP_SYSTEM_PROMPT = BASE_METHODOLOGY;
+
+function buildTabSystemPrompt(tabId) {
+    const meta = TAB_META[tabId];
+    const skeleton = TAB_SKELETONS[tabId];
+    return CORE_METHODOLOGY + `
+
+═══════════════════════════════════════════════════════════════════
+# OUTPUT FORMAT — ABSOLUTE RULES (${meta.title.toUpperCase()} TAB ONLY)
+═══════════════════════════════════════════════════════════════════
+Return ONLY raw HTML: exactly ONE <div class="tab-view"> block for the ${meta.title} tab.
+- Do NOT write text before or after. Do NOT use markdown code blocks. Do NOT include <!DOCTYPE>, <html>, <head>, <style>, <nav>, or <script>.
+- Start DIRECTLY with: <div class="tab-view" id="view-${tabId}">
+- End with the closing </div> for that tab only.
+- Stay consistent with the Situation Map already provided in the user message.
+- Use EXACTLY the class names and structure from the skeleton below.
+
+SKELETON:
+${skeleton}
+
+REMEMBER: respond with ONLY the single view-${tabId} tab-view div, nothing else.`;
+}
 
 const LOADING_MESSAGES = [
     "Reading your situation carefully...",
     "Identifying the two forces in conflict...",
     "Mapping the chakras involved...",
     "Finding the lack/excess chain...",
-    "Formulating the pattern's positive intention...",
-    "Preparing the prescription and scripts...",
-    "Separating what you control from what you don't...",
-    "Building reminders and actions...",
-    "Finalizing your 4 tabs..."
+    "Building your situation map..."
 ];
+
+const TAB_LOADING_MESSAGES = {
+    completo: "Writing your full report...",
+    lembretes: "Preparing your reminders...",
+    acoes: "Building your action plan..."
+};
 
 class JogoDaAlmaGerador {
     constructor() {
@@ -742,6 +889,9 @@ class JogoDaAlmaGerador {
         this.model = localStorage.getItem('jda_model') || 'anthropic/claude-sonnet-4.6';
         this.reportHtml = '';
         this.lastName = '';
+        this.lastSituation = '';
+        this.tabContents = { mapa: null, completo: null, lembretes: null, acoes: null };
+        this.generatingTab = null;
         this.isGenerating = false;
         this.init();
     }
@@ -786,6 +936,10 @@ class JogoDaAlmaGerador {
         this.openTabBtn.addEventListener('click', () => this.openInNewTab());
         this.newAnalysisBtn.addEventListener('click', () => this.resetForm());
         this.ctaBtn.addEventListener('click', () => document.getElementById('ferramenta').scrollIntoView({ behavior: 'smooth' }));
+        window.addEventListener('message', (e) => {
+            if (!e.data || e.data.source !== 'soul-game-report') return;
+            if (e.data.type === 'generate-tab') this.generateTab(e.data.tab);
+        });
     }
 
     loadSettings() {
@@ -823,6 +977,8 @@ class JogoDaAlmaGerador {
         }
 
         this.lastName = name;
+        this.lastSituation = situation;
+        this.tabContents = { mapa: null, completo: null, lembretes: null, acoes: null };
         this.isGenerating = true;
         this.generateBtn.disabled = true;
         this.userInput.disabled = true;
@@ -848,69 +1004,15 @@ class JogoDaAlmaGerador {
     }
 
     async generate(name, situation) {
-        const userContent = (name ? ('Name: ' + name + '\n\n') : '') + 'Report:\n' + situation;
-        let fullText = '';
-
         try {
-            const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ' + this.apiKey,
-                    'HTTP-Referer': window.location.href,
-                    'X-Title': 'Soul Game Analysis Generator'
-                },
-                body: JSON.stringify({
-                    model: this.model,
-                    messages: [
-                        { role: 'system', content: SYSTEM_PROMPT },
-                        { role: 'user', content: userContent }
-                    ],
-                    stream: true,
-                    max_tokens: 32000,
-                    temperature: 0.8
-                })
-            });
-
-            if (!response.ok) {
-                const errData = await response.json().catch(() => ({}));
-                throw new Error((errData.error && errData.error.message) || ('Error ' + response.status + ': ' + response.statusText));
+            const userContent = (name ? ('Name: ' + name + '\n\n') : '') + 'Report:\n' + situation;
+            const fullText = await this.callOpenRouter(MAP_SYSTEM_PROMPT, userContent, 16000);
+            const mapHtml = this.extractSingleTab(fullText, 'mapa');
+            if (!mapHtml) {
+                throw new Error('The model response was not in the expected format (Map tab missing). Try again.');
             }
-
-            const reader = response.body.getReader();
-            const decoder = new TextDecoder();
-            let buffer = '';
-
-            while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                buffer += decoder.decode(value, { stream: true });
-                const lines = buffer.split('\n');
-                buffer = lines.pop() || '';
-                for (const line of lines) {
-                    const trimmed = line.trim();
-                    if (!trimmed || !trimmed.startsWith('data: ')) continue;
-                    const data = trimmed.slice(6);
-                    if (data === '[DONE]') continue;
-                    try {
-                        const parsed = JSON.parse(data);
-                        const delta = parsed.choices && parsed.choices[0] && parsed.choices[0].delta && parsed.choices[0].delta.content;
-                        if (delta) {
-                            fullText += delta;
-                            this.loadingCount.textContent = fullText.length.toLocaleString('en-US') + ' characters';
-                        }
-                    } catch (_) { /* skip malformed chunks */ }
-                }
-            }
-
-            const views = this.extractViews(fullText);
-            if (!views || views.indexOf('view-mapa') === -1) {
-                throw new Error('The model response was not in the expected format (tabs missing). Try again — larger models usually get the format right.');
-            }
-
-            this.reportHtml = buildReportDocument(name, views);
-            this.renderResult();
-
+            this.tabContents.mapa = mapHtml;
+            this.rebuildAndRenderReport('mapa');
         } catch (err) {
             this.stopLoadingMessages();
             this.statusBox.style.display = 'none';
@@ -924,25 +1026,169 @@ class JogoDaAlmaGerador {
         }
     }
 
-    // Extracts only the 4 <div class="tab-view"> from the response, tolerating fences/preamble/full document.
-    extractViews(raw) {
-        let text = raw.trim();
-        text = text.replace(/```html/gi, '').replace(/```/g, '').trim();
-        const startIdx = text.indexOf('<div class="tab-view');
-        if (startIdx === -1) return '';
-        text = text.slice(startIdx);
+    async generateTab(tabId) {
+        if (!TAB_META[tabId]) return;
+        if (this.tabContents[tabId] || this.generatingTab || !this.lastSituation) return;
+        if (!this.apiKey) {
+            this.showToast('Set up your API key first (click Settings)', true);
+            return;
+        }
+
+        this.generatingTab = tabId;
+        this.postToFrame({ type: 'tab-loading', tab: tabId, message: TAB_LOADING_MESSAGES[tabId] });
+
+        try {
+            const userContent = this.buildTabUserContent(tabId);
+            const fullText = await this.callOpenRouter(buildTabSystemPrompt(tabId), userContent, 16000);
+            const tabHtml = this.extractSingleTab(fullText, tabId);
+            if (!tabHtml) {
+                throw new Error('Invalid format for ' + TAB_META[tabId].title + '. Try again.');
+            }
+            this.tabContents[tabId] = tabHtml;
+            this.rebuildAndRenderReport(tabId);
+            this.showToast(TAB_META[tabId].title + ' ready');
+        } catch (err) {
+            this.rebuildAndRenderReport(tabId);
+            this.showToast('Error: ' + err.message, true);
+        } finally {
+            this.generatingTab = null;
+        }
+    }
+
+    buildTabUserContent(tabId) {
+        let s = '';
+        if (this.lastName) s += 'Name: ' + this.lastName + '\n\n';
+        s += 'Report:\n' + this.lastSituation + '\n\n';
+        if (this.tabContents.mapa) {
+            s += 'Situation Map (already generated — stay consistent):\n';
+            s += this.stripHtml(this.tabContents.mapa) + '\n\n';
+        }
+        s += 'Generate the ' + TAB_META[tabId].title + ' tab now.';
+        return s;
+    }
+
+    async callOpenRouter(systemPrompt, userContent, maxTokens) {
+        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + this.apiKey,
+                'HTTP-Referer': window.location.href,
+                'X-Title': 'Soul Game Analysis Generator'
+            },
+            body: JSON.stringify({
+                model: this.model,
+                messages: [
+                    { role: 'system', content: systemPrompt },
+                    { role: 'user', content: userContent }
+                ],
+                stream: true,
+                max_tokens: maxTokens || 16000,
+                temperature: 0.8
+            })
+        });
+
+        if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            throw new Error((errData.error && errData.error.message) || ('Error ' + response.status + ': ' + response.statusText));
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let fullText = '';
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed || !trimmed.startsWith('data: ')) continue;
+                const data = trimmed.slice(6);
+                if (data === '[DONE]') continue;
+                try {
+                    const parsed = JSON.parse(data);
+                    const delta = parsed.choices && parsed.choices[0] && parsed.choices[0].delta && parsed.choices[0].delta.content;
+                    if (delta) {
+                        fullText += delta;
+                        if (this.statusBox.style.display === 'flex') {
+                            this.loadingCount.textContent = fullText.length.toLocaleString('en-US') + ' characters';
+                        }
+                    }
+                } catch (_) { /* skip malformed chunks */ }
+            }
+        }
+        return fullText;
+    }
+
+    extractSingleTab(raw, tabId) {
+        let text = raw.trim().replace(/```html/gi, '').replace(/```/g, '').trim();
+        const marker = 'id="view-' + tabId + '"';
+        const markerIdx = text.indexOf(marker);
+        if (markerIdx === -1) return '';
+        const divStart = text.lastIndexOf('<div class="tab-view', markerIdx);
+        if (divStart === -1) return '';
+        text = text.slice(divStart);
         const scriptIdx = text.search(/<script[\s>]/i);
         if (scriptIdx !== -1) text = text.slice(0, scriptIdx);
         text = text.replace(/<\/body>[\s\S]*$/i, '').replace(/<\/html>[\s\S]*$/i, '');
-        return text.trim();
+        return this.extractBalancedDiv(text);
+    }
+
+    extractBalancedDiv(html) {
+        let depth = 0;
+        let started = false;
+        let end = -1;
+        const re = /<div\b[^>]*>|<\/div>/gi;
+        let match;
+        while ((match = re.exec(html)) !== null) {
+            if (match[0].indexOf('</div>') === 0) {
+                depth--;
+                if (started && depth === 0) {
+                    end = match.index + match[0].length;
+                    break;
+                }
+            } else {
+                depth++;
+                started = true;
+            }
+        }
+        return end === -1 ? '' : html.slice(0, end).trim();
+    }
+
+    stripHtml(html) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 8000);
+    }
+
+    rebuildAndRenderReport(activeTab) {
+        this.reportHtml = buildReportDocument(this.lastName, this.tabContents);
+        const tab = activeTab || 'mapa';
+        this.resultFrame.onload = () => {
+            this.postToFrame({ type: 'switch-tab', tab: tab });
+            this.resultFrame.onload = null;
+        };
+        this.resultFrame.srcdoc = this.reportHtml;
+        this.stopLoadingMessages();
+        this.statusBox.style.display = 'none';
+        this.resultSection.style.display = 'block';
+        if (!this.generatingTab) {
+            this.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    postToFrame(msg) {
+        if (this.resultFrame.contentWindow) {
+            this.resultFrame.contentWindow.postMessage(Object.assign({ source: 'soul-game-parent' }, msg), '*');
+        }
     }
 
     renderResult() {
-        this.stopLoadingMessages();
-        this.statusBox.style.display = 'none';
-        this.resultFrame.srcdoc = this.reportHtml;
-        this.resultSection.style.display = 'block';
-        this.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        this.rebuildAndRenderReport('mapa');
     }
 
     downloadHTML() {
@@ -977,6 +1223,9 @@ class JogoDaAlmaGerador {
         this.nameInput.value = '';
         this.charCount.textContent = '';
         this.reportHtml = '';
+        this.lastSituation = '';
+        this.tabContents = { mapa: null, completo: null, lembretes: null, acoes: null };
+        this.generatingTab = null;
         this.resultFrame.srcdoc = '';
         this.resultSection.style.display = 'none';
         this.errorMsg.style.display = 'none';
